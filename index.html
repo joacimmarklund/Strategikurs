@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategi nivå 1 pilotkurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm workbook, clear working parts (same series as System Dynamics and Python pilots)
+   IDEA a strategist's workbook: a value stick you can pull and a price war you can play
+   PICTURE each module opens with a live tool (value stick with competitor / repeated pricing game)
+   COLOUR white ground, ink, blue for the firm's share, vermilion for the customer/rival, green for suppliers
+   TYPE Archivo 800 display + Inter text
+   LAYOUT sticky tab bar; overview = route of 8 passes; module = tool, theory, guess-first cards, own analysis, self-test */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11151b,#e9ecf1);--mut:light-dark(#5a6270,#9aa3b1);--line:light-dark(#dfe3ea,#2a303a);--panel:light-dark(#f3f6fa,#161a21);--water:light-dark(#1557d6,#5b93ff);--waterl:light-dark(#d9e6ff,#1b2c4d);--hot:light-dark(#d9480f,#ff7a3d);--hotl:light-dark(#ffe6d9,#3b2217);--ok:light-dark(#1f7a3d,#57c27a);--okl:light-dark(#e1f4e7,#15301f);--band:light-dark(#0f2a5c,#0b1730)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-top:.2em}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--water)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(24px,3.5vw,52px)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+nav.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:58px;padding-block:6px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;margin-right:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{color:#cfdcff;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.tabs a[aria-current=page]{background:#fff;color:#0f2a5c}
+.tabs a .ck{font-size:13px;color:#7fe0a0}
+.prog{font-size:14px;color:#cfdcff;white-space:nowrap}
+.view{display:none}
+.view.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--water);white-space:nowrap}
+.ctl small{display:block;color:var(--mut);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--water);height:32px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--water)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button.pri{background:var(--water);border-color:var(--water);color:#fff}
+button.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--water);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:800 clamp(20px,2.4vw,26px) Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.say{font-size:14px;min-height:36px;padding:0 12px;color:var(--mut)}
+.sec{border-top:1px solid var(--line)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.lv{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lv.on{border-color:var(--water);background:var(--waterl)}
+.lv b{font-family:Archivo,sans-serif;font-size:17px}
+.lv p{font-size:14px;color:var(--mut);margin:.2em 0 0}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.st .n{font:800 22px Archivo,sans-serif;color:var(--mut)}
+.st h3{font-size:15px;margin:.2em 0 .3em}
+.st p{font-size:13px;color:var(--mut);margin:0}
+.st.pilot{border-color:var(--water);background:var(--waterl)}
+.st.pilot .n{color:var(--water)}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 8px;background:var(--water);color:#fff;margin-top:6px;text-decoration:none}
+.chip.g{background:var(--line);color:var(--mut)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:.5em}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--panel)}
+.q input{width:18px;height:18px;margin-top:3px;flex:none}
+.fb{font-size:15px;margin-top:6px;display:none}
+.fb.on{display:block}
+.fb.r{color:var(--ok)}
+.fb.w{color:var(--hot)}
+.eq{font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card .ans{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.card .ans.on{display:block}
+.note{font-size:13px;color:var(--mut)}
+.task{border-left:4px solid var(--water);background:var(--panel);border-radius:0 12px 12px 0;padding:16px 18px}
+.task ol{margin:0;padding-left:1.3em;max-width:68ch}
+.done{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+ul{padding-left:1.2em;max-width:68ch}
+li{margin-bottom:.35em}
+.cU{color:var(--hot);font-weight:600}.cF{color:var(--water);font-weight:600}.cS{color:var(--ok);font-weight:600}
+.warn{background:var(--hotl);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+.okmsg{background:var(--okl);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+/* pricing game */
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.mx .c{border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;background:var(--bg);font-variant-numeric:tabular-nums;transition:background .2s}
+.mx .c b{font:800 22px Archivo,sans-serif}
+.mx .c .y{color:var(--water)}.mx .c .r{color:var(--hot)}
+.mx .c.last{border:2px solid var(--ink);background:var(--waterl)}
+.hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px 0}
+.hist div{border:1px solid var(--line);border-radius:8px;text-align:center;font-size:12px;padding:4px 0;line-height:1.35;color:var(--mut)}
+.hist div i{display:block;font-style:normal;font-weight:600}
+.hist .H{color:var(--water)}.hist .L{color:var(--hot)}
+.bars .br{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bars .tr{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* game tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:center}
+.node{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.node.pick{border:2px solid var(--water);background:var(--waterl)}
+.node small{display:block;color:var(--mut);font-size:13px}
+.leafs{display:grid;gap:8px}
+.leaf{display:flex;justify-content:space-between;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.leaf.pick{border:2px solid var(--water);background:var(--waterl)}
+.leaf span{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1000px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}.brand{width:100%}.hist{grid-template-columns:repeat(5,minmax(0,1fr))}.bars .br{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <div class="brand">Strategi · nivå 1</div>
+  <div class="tabs">
+    <a href="#oversikt" data-v="oversikt">Översikt</a>
+    <a href="#modul-1" data-v="modul-1">1 Strategi <span class="ck" id="ck1"></span></a>
+    <a href="#modul-2" data-v="modul-2">2 Värde <span class="ck" id="ck2"></span></a>
+    <a href="#modul-3" data-v="modul-3">3 Resurser <span class="ck" id="ck3"></span></a>
+    <a href="#modul-4" data-v="modul-4">4 Processer <span class="ck" id="ck4"></span></a>
+    <a href="#modul-5" data-v="modul-5">5 Teknik <span class="ck" id="ck5"></span></a>
+    <a href="#modul-6" data-v="modul-6">6 Spel <span class="ck" id="ck6"></span></a>
+    <a href="#modul-7" data-v="modul-7">7 Organisation <span class="ck" id="ck7"></span></a>
+    <a href="#modul-8" data-v="modul-8">8 Analys <span class="ck" id="ck8"></span></a>
+  </div>
+  <div class="prog" id="prog">0 av 8 moduler klara</div>
+</div></nav>
+
+<main>
+<!-- ================= ÖVERSIKT ================= -->
+<section class="view" id="v-oversikt">
+  <div class="band"><div class="wrap">
+    <h1>Strategins grunder</h1>
+    <p class="lead">Nivå 1 i en svensk, interaktiv strategikurs som väver ihop sex kurser från MIT OpenCourseWare, främst Marketing Strategy (15.834), Advanced Strategy (15.963) och Strategy and Information (14.16). Kursen handlar om en fråga: hur kan ett företag eller en organisation skapa mer värde än andra, och behålla en del av det över tid? Nivån omfattar åtta pass à cirka fem timmar. Alla åtta pass finns nu.</p>
+    <div class="levels">
+      <div class="lv on"><b>Nivå 1 · Intro</b><p>Strategins grunder, ca 40 h. Den här sidan.</p></div>
+      <div class="lv"><b>Nivå 2 · Fördjupning</b><p>Uthållig konkurrensfördel, ca 40 h. Kommer.</p></div>
+      <div class="lv"><b>Nivå 3 · Tillämpning</b><p>Industri, handel, vård, offentlig sektor, ca 40 h. Kommer.</p></div>
+    </div>
+    <div class="route" id="route"></div>
+    <p class="note" style="margin-top:10px">Klicka på ett pass för att börja. Gör passen i ordning: varje pass bygger på de tidigare, och pass 8 samlar dina analyser.</p>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>Så arbetar du i kursen</h2><button class="say" data-say="#how">▶ Läs upp</button></div>
+      <div id="how">
+        <p><b>Gissa först, pröva sedan.</b> Varje modul har frågor där du ska förutsäga vad som händer innan du drar i reglagen eller spelar. Strategiska misstag beror ofta på att vi resonerar för snabbt om hur kunder, leverantörer och konkurrenter kommer att reagera. Gissningen gör det tydligt var din intuition brister.</p>
+        <p><b>Verktygen ersätter fallen.</b> MIT-kurserna bygger på fallstudier från Harvard Business School, som är köpmaterial och inte ingår. Här bär interaktiva verktyg och korta, fristående exempel samma poänger.</p>
+        <p><b>Ditt eget företag.</b> Välj tidigt ett företag eller en organisation du känner, och en konkurrent eller jämförbar aktör. Varje pass slutar med frågor som du besvarar på högst två sidor om just dem. Det är samma arbetssätt som i 15.963, där analyserna växer till en slutrapport.</p>
+        <p><b>Uppläsning</b> använder webbläsarens inbyggda svenska röst. <b>Framsteg</b> sparas i den här webbläsaren.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Kursens mål</h2>
+      <p>Efter nivå 1 ska du kunna:</p>
+      <ul>
+        <li>förklara hur ett företag skapar och fångar värde, och varför vissa branscher är mer lönsamma än andra</li>
+        <li>bedöma vilka möjligheter en organisation har och hur länge en konkurrensfördel kan hålla</li>
+        <li>förutse hur konkurrenter, kunder och leverantörer reagerar på dina drag</li>
+        <li>koppla strategi till processer, teknik och organisation</li>
+        <li>göra en strukturerad strategianalys av en verklig organisation</li>
+      </ul>
+      <h3 style="margin-top:1.2em">Tidsåtgång per pass</h3>
+      <p>Ungefär 1 timme teori, 1–2 timmar med verktyg, experiment och självtest, och 2 timmar på analysen av ditt eget företag.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Originalens uppgifter</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Källkurs</th><th>Uppgift i originalet</th><th>I den här kursen</th></tr></thead>
+      <tbody>
+        <tr><td>15.834 Marketing Strategy</td><td>Skriv ett klagobrev till ett företag och analysera svaret</td><td>Extrauppgift i modul 2</td></tr>
+        <tr><td>15.834 Marketing Strategy</td><td>Slutuppgift: intervjua chefer och medarbetare i ett företag, max fyra sidor</td><td>Pass 8, avslutande strategianalys</td></tr>
+        <tr><td>15.963 Advanced Strategy</td><td>Löpande tvåsidiga analyser av ett framgångsrikt företag och en rival, sedan en slutrapport</td><td>"Ditt eget företag" i varje pass, samlas i pass 8</td></tr>
+        <tr><td>14.16 Strategy and Information</td><td>Fem bevisbaserade problemsamlingar i spelteori</td><td>Förenklade räkneövningar och priskriget i modul 6</td></tr>
+        <tr><td>15.769 Operations Strategy</td><td>Processkartläggning och processdesign</td><td>Pass 4</td></tr>
+        <tr><td>15.912 Technology Strategy</td><td>Fyra kortuppsatser om teknikfall</td><td>Pass 5 och nivå 2</td></tr>
+        <tr><td>15.220 Global Strategy</td><td>Två kortuppsatser och gruppinlägg om fall</td><td>Nivå 2</td></tr>
+      </tbody>
+    </table></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 1 ================= -->
+<section class="view" id="v-modul-1">
+  <div class="band"><div class="wrap">
+    <h1>Modul 1: Vad är strategi?</h1>
+    <p class="lead">Två företag i samma bransch, med samma produkt och nästan samma storlek. Ändå är det ena ofta mycket lönsammare än det andra, och skillnaden består i åratal. Simulatorn visar en förklaring: små skillnader som växer av sig själva. Ändra startläget och se var marknadsandelarna hamnar efter 20 år.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="fig"><svg id="shareChart" aria-label="Företag A:s marknadsandel över 20 år"></svg></div>
+        <div class="row note" style="gap:6px 16px"><span><b class="cF">━</b> Företag A, marknadsandel</span><span><b class="cU">━</b> Företag B</span></div>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="sA">A:s försprång vid start <output id="osA"></output></label><input type="range" id="sA" min="0" max="15" step="1" value="2"><small>Procentenheter över 50 % marknadsandel</small></div>
+        <div class="ctl"><label for="sG">Självförstärkande effekter <output id="osG"></output></label><input type="range" id="sG" min="0" max="2" step="0.1" value="1.5"><small>Skalfördelar, nätverkseffekter, återinvestering. 0 = inga</small></div>
+        <div class="ctl"><label for="sQ">B:s bättre förmåga <output id="osQ"></output></label><input type="range" id="sQ" min="0" max="30" step="1" value="0"><small>Hur mycket mer attraktivt B:s erbjudande är, allt annat lika</small></div>
+        <div class="row"><button id="sReset">Återställ</button></div>
+        <div class="stats">
+          <div class="stat"><b id="sEnd" class="cF">–</b><span>A:s andel år 20</span></div>
+          <div class="stat"><b id="sGap">–</b><span>Skillnad A − B år 20</span></div>
+        </div>
+        <p id="sMsg" class="okmsg"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>1.1 Gåtan: varför skiljer sig liknande företag?</h2><button class="say" data-say="#t11">▶ Läs upp</button></div>
+    <div id="t11" class="grid2e">
+      <div>
+        <p>Advanced Strategy (15.963) börjar i en gåta som forskarna kallar varaktiga prestationsskillnader mellan till synes likartade företag. Företag i samma bransch, med samma teknik och samma marknad, presterar ofta mycket olika, och skillnaderna består.</p>
+        <p>Kursen sammanfattar tre typer av studier. Lönsamhetsstudier med stora urval visar att omkring <b>30 procent</b> av variationen i lönsamhet beror på det enskilda företaget, inte på branschen. Samtidigt förblir <b>35–55 procent</b> oförklarat. Produktivitetsstudier visar att de bästa ofta ligger kvar i toppen i <b>5–10 år</b>.</p>
+      </div>
+      <div>
+        <p>Mönstret syns även när man mäter i fysiska enheter, där priser och efterfrågan inte stör: felfrekvens i halvledarfabriker, dödlighet på sjukhus, antal patent i läkemedelsforskning. Det finns till och med stora skillnader mellan enheter inom samma företag.</p>
+        <p>Slutsatsen är enkel men viktig: <b>något pågår</b> i företagen självt. Det är inte bara tur, och det är inte bara branschen. Den här kursen handlar om vad det något är och hur man bygger det.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>1.2 Två förklaringar: position och förmåga</h2><button class="say" data-say="#t12">▶ Läs upp</button></div>
+    <div class="grid2e">
+      <div id="t12">
+        <p>Strategiforskningen har två huvudspår. De utesluter inte varandra, och de flesta framgångsrika företag har inslag av båda.</p>
+        <p><b>Strukturell position.</b> Företaget har en plats på marknaden som andra inte kan ta: det var först, det är störst, det har flest användare eller det kontrollerar något unikt. Fördelen sitter i läget.</p>
+        <p><b>Organisatoriska förmågor.</b> Företaget är helt enkelt bättre på att göra saker: rutiner, kunskap, incitament, kultur, kundrelationer, ledarskap. Fördelen sitter i organisationen, och den är ofta svår att peka på, vilket också gör den svår att kopiera.</p>
+        <p>15.963 lägger fram en arbetshypotes: en viktig källa till långsiktig fördel är förmågan att bygga förtroendebaserade relationer, så kallade <b>relationella kontrakt</b>. De gör att organisationen kan ta itu med problem i stället för att undvika dem och investera långsiktigt även när det först blir sämre innan det blir bättre. Det fördjupas i nivå 2.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Position</th><th>Förmåga</th></tr></thead>
+        <tbody>
+          <tr><td>Fördelen sitter i</td><td>Marknadsläget</td><td>Organisationen</td></tr>
+          <tr><td>Exempel</td><td>Först på plats, skalfördelar, nätverkseffekter, varumärke, licenser</td><td>Produktionssystem, kundbemötande, innovationsförmåga, samarbete</td></tr>
+          <tr><td>Syns i</td><td>Marknadsandel och prisnivå</td><td>Kvalitet, ledtider, produktivitet</td></tr>
+          <tr><td>Hotas av</td><td>Ny teknik som ändrar spelplanen</td><td>Avhopp, kulturskiften, nya ledare</td></tr>
+          <tr><td>Fördjupas i</td><td>Pass 2, 5 och 6</td><td>Pass 3, 4 och 7, nivå 2</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>1.3 Tre steg till lönsamhet</h2><button class="say" data-say="#t13">▶ Läs upp</button></div>
+      <div id="t13">
+        <p>15.963 sammanfattar grundkursen i strategi i tre råd:</p>
+        <ol>
+          <li><b>Skapa sammanhanget.</b> Välj, eller bygg, en bra bransch: stor efterfrågan, kunder och leverantörer man kan leva med och kunder som verkligen bryr sig om skillnader.</li>
+          <li><b>Håll marginalerna uppe.</b> Undvik att konkurrera hårt med pris, om det inte är själva strategin. Modul 6 visar varför priskrig är lätta att hamna i och svåra att ta sig ur.</li>
+          <li><b>Kämpa för din del av vinsten.</b> Bygg varaktiga fördelar. Kursen nämner fyra typer: institutionella band (tillstånd och avtal som ger ensamrätt), skyddade unika tillgångar som patent, skal- och breddfördelar, samt organisatoriska förmågor.</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>1.4 Fördelar som växer av sig själva</h2><button class="say" data-say="#t14">▶ Läs upp</button></div>
+      <div id="t14">
+        <p>Simulatorn högst upp bygger på en idé från System Dynamics, som 15.963 hämtar från John Stermans <i>Business Dynamics</i>: många fördelar är <span class="cU">förstärkande slingor</span>. Ju större företaget blir, desto lägre blir kostnaderna, vilket ger lägre pris eller mer pengar att satsa, vilket ger ännu större andel.</p>
+        <p>Sterman räknar upp mer än tio sådana slingor, bland annat produktionskostnader, varumärke, produktutveckling, nätverkseffekter, kvalitet och service, möjligheten att locka de bästa medarbetarna, kapitalkostnad och förmågan att påverka spelreglerna. Hos framgångsrika företag förstärker de ofta varandra.</p>
+        <p>Konsekvensen: när slingorna är starka avgör historien. Den som får ett litet försprång kan låsa marknaden, även om en konkurrent har ett bättre erbjudande.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>1.5 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs simulatorn högst upp in.</p>
+    <div class="cards" id="exps1"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>1.6 Vad strategi inte är</h2><button class="say" data-say="#t16">▶ Läs upp</button></div>
+      <div id="t16">
+        <p>Ordet strategi används om nästan allt. Med kursens definition, en sammanhållen uppsättning val om hur organisationen skapar och fångar värde över tid, faller mycket bort:</p>
+        <ul>
+          <li><b>Ett mål</b> som "bli marknadsledande" säger var man vill hamna, inte hur.</li>
+          <li><b>En vision</b> ger riktning och mening, men inga val.</li>
+          <li><b>En budget eller handlingsplan</b> är genomförande av en strategi, inte strategin.</li>
+          <li><b>Att bli bättre på det alla gör</b>, som att effektivisera, är nödvändigt men ger sällan varaktig fördel. Michael Porter skiljer därför på operativ effektivitet och strategisk positionering.</li>
+        </ul>
+        <p>Ett enkelt test: en strategi innehåller <b>bortval</b>. Om ingen rimlig konkurrent skulle välja tvärtom är det inte ett strategiskt val.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>1.7 Kritisera bilden</h2><button class="say" data-say="#t17">▶ Läs upp</button></div>
+      <div id="t17">
+        <ul>
+          <li><b>Efterklokhet.</b> Det är lätt att i efterhand hitta förmågor hos de företag som lyckades. Frågan är om samma förmågor fanns hos dem som misslyckades.</li>
+          <li><b>Tur spelar roll.</b> Simulatorn visar att ett litet slumpmässigt försprång kan bli avgörande. Alla vinnare är inte skickligare.</li>
+          <li><b>Slingor kan vända.</b> Samma förstärkande slinga som bygger upp en ledare kan driva den nedåt när andelen börjar minska. Det tas upp i pass 5 om teknikskiften.</li>
+          <li><b>Offentlig sektor</b> har ingen marknadsandel att vinna, men samma gåta finns: sjukhus, skolor och myndigheter med likartade förutsättningar presterar olika, år efter år.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <p>Välj ett företag eller en organisation och en konkurrent eller jämförbar aktör. Skriv högst två sidor:</p>
+      <ol>
+        <li>Hur skiljer sig deras resultat åt, och hur länge har skillnaden funnits? Använd lönsamhet, tillväxt, kvalitet eller andra mått du kan hitta.</li>
+        <li>Beror skillnaden främst på position eller på förmåga? Ge konkreta belägg för båda.</li>
+        <li>Vilka förstärkande slingor finns i branschen? Gynnar de ditt företag eller konkurrenten?</li>
+        <li>Formulera ditt företags strategi i två meningar. Vilka bortval innehåller den?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz1"></div>
+    <div class="done"><button class="pri" id="done1">Markera modulen som klar</button><span class="note" id="score1"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 2 ================= -->
+<section class="view" id="v-modul-2">
+  <div class="band"><div class="wrap">
+    <h1>Modul 2: Var finns vinsten?</h1>
+    <p class="lead">Ett företag tjänar pengar bara om det skapar värde och lyckas behålla en del av det. Värdestapeln visar hela kedjan i en bild. Exemplet är ett affärssystem för grossister, med belopp i tusentals kronor per kund och år. Dra i reglagen och se vem som får vad.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="fig"><svg id="stick" aria-label="Värdestapel: betalningsvilja, pris, kostnad och alternativkostnad"></svg></div>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="vW">Kundens betalningsvilja <output id="oW"></output></label><input type="range" id="vW" min="100" max="1200" step="10"></div>
+        <div class="ctl"><label for="vP">Ert pris <output id="oP"></output></label><input type="range" id="vP" min="0" max="1200" step="10"></div>
+        <div class="ctl"><label for="vC">Er kostnad <output id="oC"></output></label><input type="range" id="vC" min="0" max="1200" step="10"><small>Det ni betalar leverantörer och medarbetare</small></div>
+        <div class="ctl"><label for="vA">Leverantörernas alternativkostnad <output id="oA"></output></label><input type="range" id="vA" min="0" max="1200" step="10"><small>Det minsta de skulle acceptera</small></div>
+        <div class="ctl"><label for="vK">Konkurrentens kundnytta <output id="oK"></output></label><input type="range" id="vK" min="0" max="600" step="10"><small>Vad kunden får över om den köper av konkurrenten</small></div>
+        <div class="row"><select id="preset" aria-label="Välj scenario"><option value="0">Utgångsläge</option><option value="1">Ny konkurrent</option><option value="2">Leverantören har ensamrätt</option><option value="3">Bättre produkt</option></select><button id="vReset">Återställ</button></div>
+        <div class="stats">
+          <div class="stat"><b id="sV">–</b><span>Skapat värde</span></div>
+          <div class="stat"><b id="sF" class="cF">–</b><span>Er marginal</span></div>
+          <div class="stat"><b id="sMax">–</b><span>Högsta möjliga pris</span></div>
+        </div>
+        <p id="vMsg" class="okmsg"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>2.1 Skapa värde, fånga värde, fortsätt</h2><button class="say" data-say="#t21">▶ Läs upp</button></div>
+    <div id="t21" class="grid2e">
+      <div>
+        <p>Marknadsstrategikursen 15.834 börjar med en fråga: hur kan ett företag nå bättre lönsamhet än andra, och behålla den? Svaret har tre delar. Företaget måste <b>skapa värde</b>, det måste <b>fånga</b> en del av värdet, och det måste kunna <b>fortsätta</b> med båda över tid.</p>
+        <p>En strategi är därför inte en plan eller ett mål. Det är en <b>sammanhållen uppsättning val</b> om hur organisationen ska skapa och fånga värde, på lång sikt. Valen gäller kunder, erbjudande, resurser och hur man förhåller sig till andra aktörer.</p>
+      </div>
+      <div>
+        <p>En bra strategi klarar tre prov:</p>
+        <ul>
+          <li><b>Extern konsistens:</b> valen passar branschen, med dess kunder, leverantörer, konkurrenter och teknik. Det här passet handlar om det.</li>
+          <li><b>Intern konsistens:</b> valen stöds av organisationens resurser och passar ihop med varandra. Det är ämnet för pass 3 och 7.</li>
+          <li><b>Dynamisk konsistens:</b> strategin håller när omvärlden förändras och när konkurrenter svarar. Det tas upp i pass 5 och 6.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>2.2 Värdestapeln</h2><button class="say" data-say="#t22">▶ Läs upp</button></div>
+    <div class="grid2e">
+      <div id="t22">
+        <p>Stapeln har fyra nivåer. Högst upp finns kundens <b>betalningsvilja</b>: det mesta kunden skulle betala innan den hellre avstår. Längst ner finns leverantörernas <b>alternativkostnad</b>: det minsta de skulle acceptera, eftersom de annars hellre säljer till någon annan eller gör något annat. Med leverantörer menas alla som levererar till er, även medarbetare.</p>
+        <p>Avståndet mellan topp och botten är det <b>värde som skapas</b>. Pris och kostnad avgör bara hur värdet <b>fördelas</b>:</p>
+        <ul>
+          <li><span class="cU">Kundnytta</span> = betalningsvilja − pris</li>
+          <li><span class="cF">Er marginal</span> = pris − kostnad</li>
+          <li><span class="cS">Leverantörsöverskott</span> = kostnad − alternativkostnad</li>
+        </ul>
+        <p>Det ger två sätt att bli mer lönsam: höja betalningsviljan, eller sänka alternativkostnaden genom att göra er till en bättre kund eller arbetsgivare. Att bara höja priset eller pressa leverantörer flyttar pengar men skapar ingenting.</p>
+      </div>
+      <div>
+        <div class="eq">Skapat värde = Betalningsvilja − Alternativkostnad
+
+Kunden köper av er om
+  er kundnytta ≥ konkurrentens kundnytta
+
+Högsta möjliga pris
+  = Betalningsvilja − konkurrentens kundnytta</div>
+        <p style="margin-top:.9em">Den sista raden är nyckeln. Ert pris begränsas inte av era kostnader utan av vad kunden kan få på annat håll. Därför är konkurrentens kundnytta med som reglage. Ju bättre alternativ kunden har, desto mindre av det skapade värdet kan ni fånga.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>2.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs värdestapeln högst upp in och du kan läsa förklaringen.</p>
+    <div class="cards" id="exps2"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>2.4 Mervärde: vad bidrar ni med?</h2><button class="say" data-say="#t24">▶ Läs upp</button></div>
+      <div id="t24">
+        <p>Ett användbart test är att tänka bort företaget. Ert <b>mervärde</b> är det värde som skapas när ni finns med, minus det värde som skulle skapas utan er:</p>
+        <div class="eq">Ert mervärde = värde skapat av alla
+             − värde skapat av alla andra än er</div>
+        <p style="margin-top:.9em">Ett företag kan i längden inte fånga mer än sitt mervärde. Om kunderna lika gärna kan köpa av någon annan är ert mervärde litet, oavsett hur mycket värde produkten i sig skapar. Det förklarar varför ett bra men utbytbart erbjudande ofta ger låga marginaler.</p>
+        <p>Exempel: systemet skapar 650 tkr per kund och år. Utan er skulle kunden köpa konkurrentens system, som skapar 450. Ert mervärde är 200, och det är taket för vad ni kan ta hem.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>2.5 Konkurrenter och komplementörer</h2><button class="say" data-say="#t25">▶ Läs upp</button></div>
+      <div id="t25">
+        <p>15.834 definierar aktörerna efter hur de påverkar värdet, inte efter bransch:</p>
+        <ul>
+          <li>En aktör är din <b>konkurrent</b> om kunderna värderar din produkt <i>lägre</i> när de också har tillgång till dess, eller om leverantörerna värderar dina affärer lägre.</li>
+          <li>En aktör är din <b>komplementör</b> om kunderna värderar din produkt <i>högre</i> när de också har dess, eller om leverantörerna värderar dina affärer högre.</li>
+        </ul>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Ditt erbjudande</th><th>Komplementör</th><th>Konkurrent</th></tr></thead>
+        <tbody>
+          <tr><td>Elbilar</td><td>Snabbladdningsnät</td><td>Bensinbilar, kollektivtrafik</td></tr>
+          <tr><td>Affärssystem</td><td>Integrationspartner, konsulter</td><td>Annat affärssystem, egenutveckling</td></tr>
+          <tr><td>Vårdcentral</td><td>1177, apotek</td><td>Digital vårdgivare</td></tr>
+          <tr><td>Konsultbolag</td><td>Systemleverantör</td><td>Andra konsultbolag, kundens egen personal</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:8px">Samma aktör kan vara både och: två konsultbolag konkurrerar om uppdrag men kan tillsammans göra ett område mer attraktivt för kunderna.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>2.6 Branschen sätter ramarna</h2><button class="say" data-say="#t26">▶ Läs upp</button></div>
+      <div id="t26">
+        <p>15.834 ritar strategin i mitten av fem omgivande krafter: <b>teknik</b>, <b>leverantörer</b>, <b>konkurrenter</b>, <b>komplementörer</b> och <b>kunder</b> med deras preferenser. Omgivningen formar strategin, men strategin påverkar också omgivningen.</p>
+        <p>Det liknar Porters välkända femkraftsmodell, med en viktig skillnad: komplementörerna. De gör att en bransch kan vara lönsam trots hård konkurrens, om andra aktörer höjer betalningsviljan för hela erbjudandet.</p>
+        <p>Med värdestapeln blir analysen konkret. Varje kraft påverkar en av nivåerna. Kunder med starka alternativ trycker ner priset, starka leverantörer driver upp kostnaden, och ny teknik kan flytta både betalningsvilja och alternativkostnad.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>2.7 Kritisera modellen</h2><button class="say" data-say="#t27">▶ Läs upp</button></div>
+      <div id="t27">
+        <ul>
+          <li><b>Betalningsvilja syns inte.</b> Den går sällan att mäta direkt. Den måste uppskattas genom intervjuer, prisförsök eller hur kunderna faktiskt beter sig.</li>
+          <li><b>Kunder är olika.</b> En stapel per kund blir en hel fördelning i verkligheten. Ett pris som passar en grupp kan stöta bort en annan.</li>
+          <li><b>Stapeln är en ögonblicksbild.</b> Den visar inte hur konkurrenterna svarar. Det är skälet till att modul 6 finns.</li>
+          <li><b>I offentlig sektor</b> betalar kunden ofta inte själv. Betalningsviljan får då ersättas av det värde verksamheten skapar för medborgarna, och priset av anslaget.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <p>Skriv högst två sidor om det företag och den konkurrent du har valt:</p>
+      <ol>
+        <li>Rita en värdestapel för en typisk kund. Uppskatta nivåerna grovt och ange vad du grundar dig på.</li>
+        <li>Vilket är kundens bästa alternativ, och hur stor kundnytta ger det? Vad betyder det för det högsta pris företaget kan ta?</li>
+        <li>Vilket mervärde har företaget? Vad skulle kunderna förlora om det försvann i morgon?</li>
+        <li>Nämn en komplementör och en konkurrent som inte är uppenbara.</li>
+        <li>Vilken nivå i stapeln skulle det löna sig mest att flytta, och hur?</li>
+      </ol>
+      <p style="margin-top:.9em"><b>Extrauppgift från 15.834:</b> Skicka ett sakligt klagomål till ett företag om något du faktiskt varit missnöjd med. Analysera svaret: vad säger det om hur företaget värderar sina kunder och om kundernas alternativ?</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz2"></div>
+    <div class="done"><button class="pri" id="done2">Markera modulen som klar</button><span class="note" id="score2"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 3 ================= -->
+<section class="view" id="v-modul-3">
+  <div class="band"><div class="wrap">
+    <h1>Modul 3: Konkurrensfördel och resurser</h1>
+    <p class="lead">En fördel är bara så stark som dess svagaste punkt. Resurstestet prövar en tillgång eller förmåga mot fem frågor. Välj ett exempel och läs bedömningen, eller ändra poängen och pröva en resurs från din egen organisation.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="row" style="margin-bottom:10px">
+          <select id="rPre" aria-label="Välj resurs" style="flex:1 1 16em"></select>
+          <input id="rName" type="text" aria-label="Namn på egen resurs" placeholder="Namn på din resurs" style="flex:1 1 12em;font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:none">
+        </div>
+        <div class="bars" id="rBars"></div>
+        <p id="rVerdict" class="okmsg" style="margin-top:12px"></p>
+        <p class="note" id="rNote" style="margin-top:10px"></p>
+      </div>
+      <div class="panel" id="rCtl"></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>3.1 Resurser och förmågor</h2><button class="say" data-say="#t31">▶ Läs upp</button></div>
+    <div id="t31" class="grid2e">
+      <div>
+        <p>Modul 2 visade att ett företag bara kan fånga värde om det har ett mervärde som andra saknar. Den här modulen frågar var mervärdet kommer ifrån. Det resursbaserade synsättet svarar: från de <b>resurser</b> företaget förfogar över och som konkurrenterna inte har.</p>
+        <p>Resurser kan vara <b>fysiska</b> (anläggningar, lägen, nät), <b>immateriella</b> (varumärke, patent, data, kundrelationer) eller <b>organisatoriska förmågor</b> (sätt att arbeta, samordna och lära som sitter i organisationen snarare än hos enskilda).</p>
+      </div>
+      <div>
+        <p>15.834 drar en skarp slutsats: bra strategier bygger på resursfördelar, och sådana fördelar skapas genom <b>snabbhet</b> eller genom <b>vågade satsningar</b>. De uppstår ofta där resurserna inte har något marknadspris, eller där konkurrenterna inte förstår vad som pågår.</p>
+        <p>Det följer av logiken i modul 2. En resurs som vem som helst kan köpa till marknadspris ger ingen fördel, eftersom priset redan tar ut värdet. Fördelen finns i det som inte går att köpa.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>3.2 Fem frågor till varje resurs</h2><button class="say" data-say="#t32">▶ Läs upp</button></div>
+    <div class="grid2e">
+      <div id="t32">
+        <p>David Collis och Cynthia Montgomery, vars text om resurser ingår i 15.834, prövar en resurs med fem test. Resurstestet högst upp bygger på dem.</p>
+        <p>Testen verkar i olika riktningar. Svår imitation och svår ersättning skyddar mot konkurrenter. Varaktighet skyddar mot tiden. Överlägsenhet avgör om resursen alls ger ett försprång. Värdefångst avgör vem som får del av vinsten, något som ofta glöms bort.</p>
+        <p>Den viktigaste lärdomen är att testen <b>inte kan vägas ihop</b> till ett snitt. En resurs som är unik, varaktig och överlägsen men där en enskild nyckelperson tar hela vinsten ger ändå ingen fördel för företaget. Därför visar verktyget den svagaste länken.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Test</th><th>Fråga</th></tr></thead>
+        <tbody>
+          <tr><td>Svår att imitera</td><td>Kan konkurrenterna kopiera eller bygga upp den?</td></tr>
+          <tr><td>Varaktig</td><td>Hur snabbt tappar den sitt värde?</td></tr>
+          <tr><td>Ni fångar värdet</td><td>Vem tar hem vinsten: företaget, medarbetare, partner eller kund?</td></tr>
+          <tr><td>Svår att ersätta</td><td>Finns något annat som ger kunden samma nytta?</td></tr>
+          <tr><td>Överlägsen</td><td>Är den verkligen bättre än konkurrenternas motsvarighet?</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>3.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så visas resursen i testet högst upp.</p>
+    <div class="cards" id="exps3"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>3.4 Varför kopiering är svår</h2><button class="say" data-say="#t34">▶ Läs upp</button></div>
+      <div id="t34">
+        <p>Fyra mekanismer gör att resurser står emot imitation:</p>
+        <ul>
+          <li><b>Historien.</b> Resursen byggdes upp under lång tid, steg för steg. Den som börjar i dag kan inte köpa sig förbi årtionden av lärande.</li>
+          <li><b>Oklara orsaker.</b> Ingen, inte ens företaget själv, vet exakt vad som gör skillnaden. Då vet konkurrenterna inte vad de ska kopiera.</li>
+          <li><b>Social komplexitet.</b> Förmågan sitter i relationer, förtroende och kultur mellan många människor. Det går att se, men inte att flytta.</li>
+          <li><b>Avskräckande investeringar.</b> Ledaren har redan gjort stora, oåterkalleliga investeringar. Marknaden räcker inte för två, så ingen vill försöka. Det är samma logik som överkapaciteten i modul 6.</li>
+        </ul>
+        <p>Organisatoriska förmågor brukar klara flera av dem samtidigt. Det är skälet till att 15.963 ägnar så mycket tid åt dem.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>3.5 Bygga, köpa eller låna</h2><button class="say" data-say="#t35">▶ Läs upp</button></div>
+      <div id="t35">
+        <p>Ofta behöver ett företag flera resurser samtidigt för att lyckas på en marknad. 15.834 nämner fyra sätt att få ihop dem:</p>
+        <ul>
+          <li><b>Utveckla själv:</b> full kontroll och fullt värde, men långsamt.</li>
+          <li><b>Förvärva eller bli förvärvad:</b> snabbt, men priset kan ta ut fördelen, och förmågor följer inte alltid med.</li>
+          <li><b>Samriskbolag:</b> delad risk och delat värde.</li>
+          <li><b>Licens:</b> tillgång utan ägande, men också utan skydd mot att andra licensierar samma sak.</li>
+        </ul>
+        <p>Två råd följer. Om flera marknader kräver överlappande resurser kan inträdet planeras <b>i följd</b>, så att varje steg bygger resurser för nästa. Och om en resurs hjälper till att bygga en annan är <b>tiden avgörande</b>: den som börjar först får försprång i båda.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>3.6 Hitta resurserna</h2><button class="say" data-say="#t36">▶ Läs upp</button></div>
+      <div id="t36">
+        <p>Resurser står sällan i en lista. 15.834 ger några ledtrådar:</p>
+        <ul>
+          <li><b>Resultat- och balansräkningen</b> kan visa var företaget tjänar mer än andra, till exempel lägre kostnad per enhet eller högre bruttomarginal i ett segment.</li>
+          <li>Fördelen kan vara <b>okänd</b> även för företaget självt, eller bestå av <b>många små saker</b> som var för sig verkar obetydliga.</li>
+          <li>Ställ frågorna: Varför tjänar vi pengar? Vad händer med den resursen? Kan vi använda den nu för att bygga något som ersätter den?</li>
+        </ul>
+        <p>För många marknadsledare är det största hotet enligt kursen inte en bättre konkurrent utan ett <b>byte av affärsformat</b>, som när e-handel ersatte butiker eller när molntjänster ersatte egna installationer. Då kan värdefulla resurser plötsligt bli irrelevanta.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>3.7 Kritisera synsättet</h2><button class="say" data-say="#t37">▶ Läs upp</button></div>
+      <div id="t37">
+        <ul>
+          <li><b>Risk för cirkelresonemang.</b> "Företaget lyckades eftersom det hade värdefulla resurser, och vi vet att de var värdefulla eftersom företaget lyckades." Resursen måste kunna identifieras i förväg.</li>
+          <li><b>Styrkor blir svagheter.</b> En djup förmåga i ett sätt att arbeta kan göra det svårare att byta när omvärlden ändras. Forskningen kallar det kärnstelhet. Det tas upp i pass 5.</li>
+          <li><b>Poängen är bedömningar.</b> Verktyget ger en känsla av precision som inte finns. Värdet ligger i samtalet om varför en resurs får en viss poäng.</li>
+          <li><b>Omvärlden försvinner.</b> En resurs är bara värdefull i förhållande till en marknad. Använd alltid resurstestet tillsammans med värdestapeln från modul 2.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <ol>
+        <li>Lista de fem viktigaste resurserna eller förmågorna i ditt företag. Använd ledtrådarna i 3.6.</li>
+        <li>Pröva de två viktigaste i resurstestet. Vilken är den svagaste länken för var och en?</li>
+        <li>Vem fångar värdet av dem: företaget, nyckelpersoner, partner eller kunderna?</li>
+        <li>Vilken resurs har konkurrenten som ditt företag saknar? Hur skulle den kunna byggas, köpas eller lånas, och vad skulle det kosta i tid och pengar?</li>
+        <li>Vilket byte av affärsformat skulle kunna göra företagets viktigaste resurs irrelevant?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz3"></div>
+    <div class="done"><button class="pri" id="done3">Markera modulen som klar</button><span class="note" id="score3"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 4 ================= -->
+<section class="view" id="v-modul-4">
+  <div class="band"><div class="wrap">
+    <h1>Modul 4: Verksamhetens roll</h1>
+    <p class="lead">En kund beställer varor av en grossist. Ordern passerar sju steg och sex funktioner innan fakturan går iväg. Själva arbetet tar knappt tre timmar, men ordern tar flera dygn. Slå på mönstren för processdesign och se vad som händer med ledtiden.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="fig"><svg id="gantt" aria-label="Orderflödet som tidslinje, arbete och väntan per steg"></svg></div>
+        <div class="row note" style="gap:6px 16px"><span><b class="cF">■</b> Arbete</span><span><b style="color:var(--mut)">■</b> Väntan och överlämning</span></div>
+      </div>
+      <div class="panel">
+        <h3>Mönster för processdesign</h3>
+        <div id="pTog"></div>
+        <div class="stats">
+          <div class="stat"><b id="pLead">–</b><span>Ledtid, order till faktura</span></div>
+          <div class="stat"><b id="pEff" class="cF">–</b><span>Andel tid med arbete</span></div>
+          <div class="stat"><b id="pHand">–</b><span>Överlämningar</span></div>
+          <div class="stat"><b id="pErr" class="cU">–</b><span>Risk för fel i ordern</span></div>
+        </div>
+        <p class="note">Felrisken antar att 2 % av orderna får ett fel vid varje överlämning.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>4.1 Från funktioner till processer</h2><button class="say" data-say="#t41">▶ Läs upp</button></div>
+    <div id="t41" class="grid2e">
+      <div>
+        <p>Operations Strategy (15.769) lånar sina föreläsningar om processer från Michael Hammer, en av grundarna av processorienteringen. Hans definition: en <b>process</b> är en organiserad grupp av relaterade uppgifter som tillsammans skapar ett resultat av värde för kunden. Den går från början till slut, tvärs genom organisationen.</p>
+        <p>Exempel är orderhantering från order till betalning, inköp, produktutveckling och att skapa efterfrågan. Kund, resultat och process hör ihop, en "järntriangel": processen finns för att leverera ett resultat som kunden värdesätter.</p>
+      </div>
+      <div>
+        <p>I en traditionell organisation är arbetet uppdelat på funktioner som sälj, ekonomi, lager och kundtjänst. Var och en sköter sin del. Ingen äger helheten. Hammer beskriver processerna i en sådan organisation som fragmenterade, osynliga, omätta och odesignade.</p>
+        <p>Följderna är desamma överallt: överlämningar och väntan, fel och omarbete, kostnader som inte skapar värde, informationen tunnas ut, ingen tar ansvar för kunden. Simulatorn högst upp visar det i siffror. Nästan all tid är väntan mellan avdelningar, inte arbete.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>4.2 Mönster för bättre processer</h2><button class="say" data-say="#t42">▶ Läs upp</button></div>
+    <div class="grid2e">
+      <div id="t42">
+        <p>Processdesign är inte en algoritm, säger Hammer, men det är inte heller magi. Det finns återkommande mönster som går att pröva. Ett urval ur hans katalog:</p>
+        <ul>
+          <li><b>Flytta arbete till kunden</b>, så att kunden gör det själv, enklare och snabbare.</li>
+          <li><b>Flytta arbete från kunden</b> och ta över det, till exempel att leverantören sköter kundens lager.</li>
+          <li><b>Förenkla</b> genom att minska antalet kopplingar och beroenden.</li>
+          <li><b>Ta bort mellanled</b> som inte skapar värde.</li>
+          <li><b>Gör saker parallellt</b> när ordningen inte är nödvändig.</li>
+          <li><b>Besluta tidigt</b> för effektivitet: förutse i stället för att reagera.</li>
+          <li><b>Besluta sent</b> för flexibilitet, till exempel halvfabrikat som färdigställs först när kunden beställt.</li>
+          <li><b>Blanda central och lokal</b> styrning, så att man får både skalfördelar och närhet.</li>
+        </ul>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Mönster</th><th>Svenskt exempel</th></tr></thead>
+        <tbody>
+          <tr><td>Arbete till kunden</td><td>Kunden lägger order i en webbportal och ser lagersaldot direkt</td></tr>
+          <tr><td>Arbete från kunden</td><td>Grossisten sköter påfyllning av sjukhusets förråd</td></tr>
+          <tr><td>Gör parallellt</td><td>Provtagning och inskrivning före operation sker samtidigt, inte efter varandra</td></tr>
+          <tr><td>Besluta tidigt</td><td>Kreditgränser sätts i förväg, så att varje order inte behöver granskas</td></tr>
+          <tr><td>Besluta sent</td><td>Färgen på en produkt bestäms först i sista tillverkningssteget</td></tr>
+          <tr><td>Central och lokal</td><td>Gemensamt inköpssystem för regionen, lokala beslut om sortiment</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>4.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs orderflödet högst upp in.</p>
+    <div class="cards" id="exps4"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>4.4 Avvägningar eller lean?</h2><button class="say" data-say="#t44">▶ Läs upp</button></div>
+      <div id="t44">
+        <p>15.769 ställer två teorier mot varandra. Wickham Skinner skrev 1969 att varje produktionssystem är en uppsättning <b>avvägningar</b>. Ett system som är bra på stora volymer till låg kostnad är sämre på snabba omställningar och kundanpassning. Därför finns inget system som är bäst för alla, och verksamheten måste utformas efter strategin.</p>
+        <p>På 1980-talet kom en utmaning: japanska företag var bättre på flera saker samtidigt. <b>Lean</b> gav lägre kostnad, högre kvalitet, snabbare lanseringar och större flexibilitet på en gång. Slutsatsen blev att man borde införa lean snarare än att välja avvägningar.</p>
+        <p>Michael Porter svarade 1996: <b>operativ förträfflighet är inte en strategi</b>. När alla inför samma metoder blir alla bättre, men ingen får försprång. Båda har rätt. Lean flyttar gränsen för vad som är möjligt, och strategin väljer var på gränsen man vill stå.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Verksamhetens fem mål</h3>
+      <p>15.769 sammanfattar vad kunderna kan kräva av verksamheten. Strategin avgör vilka som är viktigast.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Mål</th><th>Mäts till exempel som</th></tr></thead>
+        <tbody>
+          <tr><td>Kostnad</td><td>Kostnad per order eller enhet</td></tr>
+          <tr><td>Kvalitet</td><td>Andel fel, reklamationer</td></tr>
+          <tr><td>Snabbhet och flexibilitet</td><td>Ledtid, tid för omställning</td></tr>
+          <tr><td>Förbättring och lärande</td><td>Takt i förbättringar, antal genomförda förslag</td></tr>
+          <tr><td>Service</td><td>Leveransprecision, tillgänglighet</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>4.5 Pengarnas språk och tingens språk</h2><button class="say" data-say="#t45">▶ Läs upp</button></div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Dödsspiralen</h3>
+        <div class="tbl"><table id="spiral"></table></div>
+        <div class="row" style="margin-top:10px"><button id="spReset">Börja om</button></div>
+        <p id="spMsg" class="okmsg" style="margin-top:10px"></p>
+      </div>
+      <div id="t45">
+        <p>Fallet Analog Devices i 15.769 handlar om två språk. Ledningen talar <b>pengarnas språk</b>: avkastning, resultat per aktie, nuvärde. Golvet talar <b>tingens språk</b>: flöden, fel, stillestånd. Mellancheferna får översätta, och mycket går förlorat på vägen.</p>
+        <p>Översättningen kan bli direkt felaktig. Ta två fabriker som båda tillverkar en miljon pennor. Den ena gör bara blå, den andra hundra olika färger. Den andra får mycket mer omställning, lager, inköp och planering. Fördelas omkostnaderna efter volym ser de udda färgerna lika billiga ut som de blå, fast de kostar mycket mer.</p>
+        <p>Tabellen visar ett annat exempel från kursen. Forskningskostnaden, 90 miljoner, är gemensam men fördelas lika på tre regioner. Väst ser olönsam ut. Prova att lägga ned den olönsamma regionen, och se vad som händer med de andra.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>4.6 Automatisera inte, gör om</h2><button class="say" data-say="#t46">▶ Läs upp</button></div>
+      <div id="t46">
+        <p>Hammers mest kända artikel från 1990 hade rubriken "Don't automate, obliterate", ungefär: automatisera inte, riv och gör om. Hans poäng var att många IT-satsningar bara gör en dålig process snabbare. Ordern går fortfarande genom fem avdelningar, men nu i ett system i stället för på papper.</p>
+        <p>Simulatorn visar varför. Arbetet tar knappt tre timmar av flera dygn. Att göra arbetsstegen dubbelt så snabba sparar lite över en timme. Att ta bort väntan mellan stegen sparar dygn. Det stora värdet ligger i hur arbetet är organiserat, inte i hur snabbt varje steg går.</p>
+        <p>Därför börjar ett bra verksamhetsutvecklingsprojekt med processen och resultatet för kunden, och först därefter med systemet.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>4.7 Kritisera synsättet</h2><button class="say" data-say="#t47">▶ Läs upp</button></div>
+      <div id="t47">
+        <ul>
+          <li><b>Människorna försvann.</b> Många omorganisationer på 1990-talet blev ursäkter för nedskärningar. Kunskap och förtroende gick förlorade, och det är just de förmågor som modul 1 och 3 visar är svårast att bygga upp.</li>
+          <li><b>Process kan bli byråkrati.</b> Processägare, kartor och mått kan bli ett eget system som lever vid sidan av arbetet.</li>
+          <li><b>Inte allt är ett flöde.</b> Kreativt arbete och kunskapsarbete passar sämre för standardiserade processer.</li>
+          <li><b>Vården</b> visar både möjligheterna och svårigheterna. Patientflöden går tvärs över kliniker och huvudmän, men ingen äger helheten.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <ol>
+        <li>Välj den process som är viktigast för kunderna. Rita den från början till slut: steg, avdelningar och överlämningar.</li>
+        <li>Uppskatta arbetstid och ledtid. Hur stor andel av tiden är arbete?</li>
+        <li>Vilka av Hammers mönster skulle kunna användas? Vad skulle krävas av organisation och IT?</li>
+        <li>Vilka av verksamhetens fem mål är viktigast för strategin? Stämmer det med hur verksamheten mäts och styrs?</li>
+        <li>Finns det kostnader som fördelas på ett sätt som kan ge felaktiga beslut?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz4"></div>
+    <div class="done"><button class="pri" id="done4">Markera modulen som klar</button><span class="note" id="score4"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 5 ================= -->
+<section class="view" id="v-modul-5">
+  <div class="band"><div class="wrap">
+    <h1>Modul 5: Teknik och innovation</h1>
+    <p class="lead">En etablerad teknik närmar sig sitt tak. En ny teknik är sämre i början men förbättras snabbare. Den streckade linjen visar vad huvudmarknadens kunder kräver. När räcker den nya tekniken för kunderna, och när är det för sent för de etablerade att byta?</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="fig"><svg id="scurve" aria-label="S-kurvor för etablerad och ny teknik jämfört med kundernas krav"></svg></div>
+        <div class="row note" style="gap:6px 16px"><span><b style="color:var(--mut)">━</b> Etablerad teknik</span><span><b class="cU">━</b> Ny teknik</span><span><b class="cF">┅</b> Huvudmarknadens krav</span><span><b>│</b> Det etablerade företaget byter</span></div>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="kN">Den nya teknikens förbättringstakt <output id="okN"></output></label><input type="range" id="kN" min="0.15" max="0.6" step="0.05" value="0.35"></div>
+        <div class="ctl"><label for="lN">Den nya teknikens tak <output id="olN"></output></label><input type="range" id="lN" min="80" max="250" step="10" value="180"><small>Den fysiska gränsen. Etablerad teknik har taket 100</small></div>
+        <div class="ctl"><label for="gD">Kundernas krav ökar med <output id="ogD"></output></label><input type="range" id="gD" min="0" max="3" step="0.25" value="1"><small>Prestandaenheter per år, från 60</small></div>
+        <div class="ctl"><label for="yS">Det etablerade företaget byter år <output id="oyS"></output></label><input type="range" id="yS" min="0" max="30" step="1" value="20"></div>
+        <div class="stats">
+          <div class="stat"><b id="sMain" class="cU">–</b><span>Ny teknik räcker för huvudmarknaden</span></div>
+          <div class="stat"><b id="sPass">–</b><span>Ny teknik passerar den gamla</span></div>
+        </div>
+        <p id="sDec" class="okmsg"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>5.1 Tre frågor för teknikstrategi</h2><button class="say" data-say="#t51">▶ Läs upp</button></div>
+    <div id="t51" class="grid2e">
+      <div>
+        <p>Technology Strategy (15.912) bygger hela kursen på tre frågor. Hur ska vi <b>skapa värde</b>? Hur ska vi <b>fånga värde</b>? Hur ska vi <b>leverera värde</b>? De två första känner du igen från modul 2. Den tredje handlar om organisationen och om att faktiskt genomföra strategin.</p>
+        <p>För att skapa värde måste man förstå tre saker samtidigt: hur tekniken utvecklas, hur marknaden förändras och hur man organiserar sig. Ny teknik skapar inget värde förrän den möter verkliga kundbehov, genom en organisation som kan leverera.</p>
+      </div>
+      <div>
+        <p>Kursens fall visar hur svårt det är. Ett företag som utvecklade elektroniskt papper hade en lovande teknik men hittade länge ingen produkt som slog igenom. Skyltar, handdatorer och de första läsplattorna blev ingen succé. Först när Amazon kombinerade tekniken med ett stort utbud av böcker och trådlös nedladdning i Kindle tog det fart.</p>
+        <p>Läxan: tekniken var inte problemet. Det var kombinationen av innehåll, affärsmodell och partner, alltså komplementörerna från modul 2, som saknades.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>5.2 S-kurvan</h2><button class="say" data-say="#t52">▶ Läs upp</button></div>
+    <div id="t52" class="grid2e">
+      <div>
+        <p>Om man ritar en tekniks prestanda mot den insats som läggs ned på den blir kurvan ofta S-formad. 15.912 delar in den i faser:</p>
+        <ul>
+          <li><b>Jäsning:</b> många varianter konkurrerar, framstegen är långsamma och osäkra.</li>
+          <li><b>Uppstart:</b> en dominerande utformning vinner, och förbättringarna går snabbt.</li>
+          <li><b>Mognad:</b> varje förbättring kostar allt mer.</li>
+          <li><b>Diskontinuitet:</b> en ny teknik börjar på en ny S-kurva.</li>
+        </ul>
+      </div>
+      <div>
+        <p>Varför planar kurvan ut? Ofta finns en <b>fysisk gräns</b>: segelfartyg begränsas av vinden, kopparledningar av hur mycket de kan överföra, halvledare av elektronens hastighet. Kursen nämner också att man "pressar citronen", att produktionstekniken låser, och att problemlösningen följer invanda banor.</p>
+        <p>S-kurvan är ett användbart tankeverktyg men en dålig prognosmetod. Var på kurvan man befinner sig syns ofta först i efterhand. 15.912 påpekar till exempel att experter har förutsagt sammansmältningen av dator, tv och telefon sedan 1960-talet, och de flesta förutsägelserna var fel om när och hur.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>5.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs S-kurvorna högst upp in.</p>
+    <div class="cards" id="exps5"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>5.4 Innovatörens dilemma</h2><button class="say" data-say="#t54">▶ Läs upp</button></div>
+      <div id="t54">
+        <p>Clayton Christensen visade varför väl skötta, ledande företag ofta förlorar mot nykomlingar. Den nya tekniken är i början <b>sämre</b> på det som huvudmarknaden bryr sig om. Den är enklare, billigare eller mindre, och den säljs först till en nisch som ingen etablerad aktör bryr sig om.</p>
+        <p>De etablerade gör det som är rationellt: de lyssnar på sina bästa kunder, som inte vill ha den sämre tekniken, och satsar där marginalerna är högst. Men den nya tekniken förbättras snabbare än kundernas krav ökar. När den räcker för huvudmarknaden har nykomlingarna redan erfarenheten, och de etablerades fördelar, från modul 1 och 3, är bundna till den gamla tekniken.</p>
+        <p>15.912 avslutar med fallet Kodak. Företaget hade både tekniken och kunskapen, och en av dess ingenjörer byggde en tidig digitalkamera redan 1975. Ändå förlorade det när fotografi blev digitalt. Det var inte tekniken som saknades, utan affärsmodellen, eftersom Kodak tjänade pengar på film.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>5.5 Spridning bland kunderna</h2><button class="say" data-say="#t55">▶ Läs upp</button></div>
+      <div id="t55">
+        <p>Prestandans S-kurva är inte samma sak som spridningens S-kurva, alltså hur många som har börjat använda tekniken. Spridningen beror enligt 15.912 på både tekniken och kunderna:</p>
+        <ul>
+          <li><b>Om tekniken står still</b> och kunderna är lika driver information, nätverkseffekter, tillgång och pris spridningen. Det är epidemimodellen i System Dynamics-kursen.</li>
+          <li><b>Om tekniken förbättras</b> öppnar varje förbättring nya användningar ("technology push").</li>
+          <li><b>Om kunderna är olika</b> sprids tekniken från segment till segment: innovatörer, tidiga användare, tidig majoritet, sen majoritet och eftersläntrare.</li>
+        </ul>
+        <p>Steget från de tidiga användarna till den tidiga majoriteten är ofta svårast. Majoriteten vill ha kompletta, beprövade lösningar. 15.912 ger samma råd: när komponenter inte finns färdiga måste man ofta leverera hela lösningen själv.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>5.6 Den tvehänta organisationen</h2><button class="say" data-say="#t56">▶ Läs upp</button></div>
+      <div id="t56">
+        <p>Att klara ett teknikskifte kräver att man gör två motstridiga saker samtidigt. Den nya verksamheten behöver en nystartads <b>energi och kreativitet</b>. Den gamla behöver ett moget företags <b>styrning och samordning</b>. Och alla har redan fullt upp.</p>
+        <p>15.912 kallar lösningen en <b>tvehänt</b> organisation, som kan sköta båda samtidigt. Det kräver olika förväntningar, styrsystem och belöningar för de två delarna, och samtal där man vågar vara oense men respekterar varandra. Kursens fyra steg: <b>led</b> med en gemensam ledningsgrupp, <b>strukturera</b> med övergångsformer, <b>belöna</b> så att alla ser vad det betyder för dem, och <b>bygg</b> grunden till en ny kultur.</p>
+        <p>Här möter du också baksidan av förmågorna i modul 3: det som gjorde företaget framgångsrikt kan bli en <b>kärnstelhet</b> som gör det svårt att byta, och de självförstärkande slingorna från modul 1 kan börja gå åt fel håll.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>5.7 Kritisera teorin</h2><button class="say" data-say="#t57">▶ Läs upp</button></div>
+      <div id="t57">
+        <ul>
+          <li><b>Efterklokhet igen.</b> Det är lätt att i efterhand peka ut vilken teknik som var disruptiv. I förväg ser de flesta nya tekniker ut som nischer, och de flesta förblir det.</li>
+          <li><b>Många etablerade klarar skiftet.</b> Företag med starka komplementära tillgångar, som distribution och kundrelationer, kan ofta köpa in eller bygga den nya tekniken. Det fördjupas i nivå 2.</li>
+          <li><b>Kurvorna är inte givna.</b> Prestanda beror på hur mycket som satsas, och satsningarna beror på förväntningar. Det gör förloppet svårt att förutsäga.</li>
+          <li><b>I offentlig sektor</b> saknas ofta konkurrenter som tvingar fram skiftet. Därför kan gamla system leva länge efter att bättre alternativ finns.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <ol>
+        <li>Vilken teknik bär företagets erbjudande? Var på S-kurvan befinner den sig, och vad talar för det?</li>
+        <li>Finns det en ny teknik eller ett nytt affärsformat som i dag ser ut som en nisch? Hur snabbt förbättras den jämfört med vad kunderna kräver?</li>
+        <li>Vilka av företagets resurser från modul 3 skulle bli mindre värda om tekniken skiftade? Vilka skulle fortsätta vara värdefulla?</li>
+        <li>Hur organiserar företaget arbetet med det nya, och skyddas det från den befintliga verksamhetens krav?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz5"></div>
+    <div class="done"><button class="pri" id="done5">Markera modulen som klar</button><span class="note" id="score5"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 6 ================= -->
+<section class="view" id="v-modul-6">
+  <div class="band"><div class="wrap">
+    <h1>Modul 6: Strategiskt tänkande</h1>
+    <p class="lead">Två grossister säljer samma sortiment till samma kunder. Varje kvartal sätter de pris utan att veta vad den andra väljer. Du är den ena, Rival AB den andra. Spela tio kvartal och försök tjäna så mycket som möjligt. Belopp i miljoner kronor per kvartal.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="mx" id="mx" aria-live="polite"></div>
+        <div class="hist" id="hist"></div>
+        <div class="row" style="margin-top:6px">
+          <button class="pri" id="gH">Högt pris</button>
+          <button class="hot" id="gL">Lågt pris</button>
+          <span class="note" id="gRound"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="gRiv">Rival AB:s strategi</label>
+          <select id="gRiv" style="width:100%"><option value="x">Okänd (avslöjas efter spelet)</option><option value="tft">Lika för lika</option><option value="grim">Hämndlysten</option><option value="low">Alltid lågt</option><option value="rnd">Slumpvis</option></select>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="gY" class="cF">0</b><span>Din vinst, mkr</span></div>
+          <div class="stat"><b id="gR" class="cU">0</b><span>Rivalens vinst, mkr</span></div>
+          <div class="stat"><b id="gT">0</b><span>Branschens totala vinst</span></div>
+        </div>
+        <button id="gNew">Nytt spel</button>
+        <p id="gMsg" style="margin-top:10px;font-size:15px">Välj högt eller lågt pris för första kvartalet.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>6.1 Vad är ett spel?</h2><button class="say" data-say="#t61">▶ Läs upp</button></div>
+    <div id="t61" class="grid2e">
+      <div>
+        <p>Spelteori är läran om strategisk interaktion: situationer där ditt utfall beror inte bara på vad du gör, utan också på vad andra gör. Prissättning, reklam, att gå in på en ny marknad, förhandlingar, upphandlingar och att bygga ett rykte är alla spel i den meningen.</p>
+        <p>Kursen 14.16 beskriver varje spel med fem delar. Det räcker att identifiera dem för att tänka klarare om en konkurrenssituation, även utan matematik.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Del</th><th>Fråga</th><th>I priskriget</th></tr></thead>
+        <tbody>
+          <tr><td>Spelare</td><td>Vilka påverkar utfallet?</td><td>Du och Rival AB</td></tr>
+          <tr><td>Strategier</td><td>Vilka val finns, i vilken ordning?</td><td>Högt eller lågt pris, samtidigt</td></tr>
+          <tr><td>Utfall</td><td>Vad ger varje kombination?</td><td>Vinsten i matrisen</td></tr>
+          <tr><td>Information</td><td>Vad vet var och en när de väljer?</td><td>Allt som hänt tidigare kvartal</td></tr>
+          <tr><td>Rationalitet</td><td>Hur tänker spelarna?</td><td>Båda vill maximera sin egen vinst</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>6.2 Dominanta strategier och fångarnas dilemma</h2><button class="say" data-say="#t62">▶ Läs upp</button></div>
+    <div class="grid2e">
+      <div id="t62">
+        <p>En strategi är <b>dominant</b> om den ger bäst resultat oavsett vad motparten gör. Titta på matrisen: om Rival AB tar högt pris får du 5 med högt och 8 med lågt. Om Rival AB tar lågt får du 1 med högt och 2 med lågt. Lågt pris är alltså alltid bättre för dig, och av samma skäl för rivalen.</p>
+        <p>Resultatet blir att båda tar lågt pris och tjänar 2 var, fast de kunde ha fått 5 var. Det är <b>fångarnas dilemma</b>: varje aktörs rationella val leder till ett sämre utfall för båda. 14.16 använder ett reklamkrig mellan två läskedrycksjättar som exempel. Båda annonserar för att inte förlora marknadsandelar, och annonserna tar ut varandra.</p>
+      </div>
+      <div>
+        <p>En <b>Nashjämvikt</b> är ett läge där ingen spelare kan tjäna på att ensam byta strategi, givet vad den andra gör. Båda lågt är en Nashjämvikt i priskriget. Båda högt är det inte, eftersom var och en tjänar på att sänka.</p>
+        <p>Jämvikten är en förutsägelse, inte en rekommendation. Den visar var en bransch hamnar om ingen ändrar spelets regler. Strategiskt arbete handlar ofta om just det: att ändra utfallen, informationen eller ordningen i spelet.</p>
+        <div class="q" id="nq">
+          <p>Branschen har tre lägen. Vilket är en Nashjämvikt?</p>
+          <label><input type="radio" name="nq" value="0"> Båda tar högt pris, 5 var</label>
+          <label><input type="radio" name="nq" value="1"> Du tar lågt, rivalen högt: 8 och 1</label>
+          <label><input type="radio" name="nq" value="2"> Båda tar lågt pris, 2 var</label>
+          <div class="fb" id="nqFb"></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>6.3 Hot som inte är trovärdiga</h2><button class="say" data-say="#t63">▶ Läs upp</button></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <div class="seg" role="group" aria-label="Etablerad aktörs kapacitet"><button id="capN" aria-pressed="true">Normal kapacitet</button><button id="capY" aria-pressed="false">Har byggt överkapacitet</button></div>
+          <button class="pri" id="treeBtn">Visa lösningen</button>
+        </div>
+        <div class="tree" id="tree"></div>
+        <p class="note" style="margin-top:10px">Utfall i mkr per år: (ny aktör, etablerad aktör).</p>
+        <p id="treeMsg" class="okmsg" style="display:none;margin-top:8px"></p>
+      </div>
+      <div id="t63">
+        <p>Många spel sker i tur och ordning. Här funderar en ny aktör på att etablera sig. Den etablerade aktören hotar med priskrig om det sker. Ska nykomlingen bry sig om hotet?</p>
+        <p>Lös sådana spel <b>baklänges</b>: börja med det sista beslutet. Om nykomlingen redan har kommit in, vad tjänar den etablerade på att göra? Med normal kapacitet ger samexistens 5 och priskrig 2. Hotet är alltså tomt, för när det väl gäller lönar det sig inte att verkställa det. Nykomlingen räknar ut det och går in.</p>
+        <p>Byt till överkapacitet. Investeringen är redan gjord, och priskrig fyller fabriken. Nu ger priskriget den etablerade 6, så hotet blir <b>trovärdigt</b>, och nykomlingen avstår. Poängen: ett åtagande som minskar ens egen valfrihet kan stärka ens position. Det är kärnan i inträdesavskräckning.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>6.4 Upprepade spel: varför samarbete ibland håller</h2><button class="say" data-say="#t64">▶ Läs upp</button></div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="ctl"><label for="dl">Framtidens vikt δ <output id="odl"></output></label><input type="range" id="dl" min="0" max="0.95" step="0.05" value="0.3"><small>Hur mycket nästa kvartal väger jämfört med detta: tålamod gånger chansen att mötas igen</small></div>
+        <div class="bars" id="bars"></div>
+        <p id="dlMsg" class="okmsg"></p>
+      </div>
+      <div id="t64">
+        <p>I ett enstaka spel vinner det låga priset. Men två grossister möts varje kvartal, år efter år. Då kan en strategi som <b>hämndlysten</b> fungera: "Jag håller högt pris så länge du gör det. Sänker du en enda gång tar jag lågt pris för all framtid."</p>
+        <p>Den som sänker vinner 8 i stället för 5 ett kvartal, men får sedan 2 i stället för 5 i alla kommande kvartal. Det lönar sig att hålla högt pris när framtiden väger tillräckligt:</p>
+        <div class="eq">Samarbeta:   5 + 5δ + 5δ² + … = 5 / (1 − δ)
+Sänka priset: 8 + 2δ + 2δ² + … = 8 + 2δ / (1 − δ)
+Samarbete håller om  δ ≥ 0,5</div>
+        <p style="margin-top:.9em">14.16 visar det allmänna resultatet: när framtiden väger tungt kan nästan vilket utfall som helst hållas uppe av hot om framtida straff. Det är grunden för de <b>relationella kontrakt</b> som nivå 2 fördjupar, alltså förtroende som bärs av att relationen är värd mer än ett snabbt tillfälle.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>6.5 Kritisera modellen, och lagen</h2><button class="say" data-say="#t65">▶ Läs upp</button></div>
+      <div id="t65">
+        <ul>
+          <li><b>Konkurrensrätten sätter gränsen.</b> Att avtala om priser eller utbyta information om framtida priser med konkurrenter är förbjudet enligt konkurrenslagen och EU-rätten. Det upprepade spelet förklarar varför priser kan hålla sig höga ändå, men det är ingen manual för samordning. Vid tveksamhet: fråga en jurist.</li>
+          <li><b>Verkliga aktörer är inte fullt rationella.</b> De reagerar på känslor, rykten och internt tryck. Det gör förutsägelser osäkrare men ofta mer intressanta.</li>
+          <li><b>Information är sällan fullständig.</b> Man vet inte säkert vad konkurrenten tjänar eller kan. Spel med ofullständig information, som signalering, tas upp i nivå 2.</li>
+          <li><b>Utfallen är uppskattningar.</b> Matrisens siffror är det svåraste i hela analysen, precis som betalningsviljan i modul 2.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>6.6 Samma logik i verksamheten</h2><button class="say" data-say="#t66">▶ Läs upp</button></div>
+      <div id="t66">
+        <p>Spelteori gäller inte bara konkurrenter. Den hjälper också till att förstå relationer där samarbete lönar sig men är frestande att bryta:</p>
+        <ul>
+          <li><b>Leverantörsrelationer:</b> en leverantör som vill ha fler uppdrag håller kvaliteten även när det är frestande att snåla. Långa avtal och återkommande affärer höjer δ.</li>
+          <li><b>Offentlig upphandling:</b> korta avtal och enbart lägsta pris gör spelet engångsbetonat, vilket försvagar leverantörens skäl att investera i relationen.</li>
+          <li><b>Projekt och samarbeten:</b> parter som vet att de ska arbeta ihop igen delar oftare information och tar ansvar för gemensamma problem.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <ol>
+        <li>Beskriv en viktig konkurrenssituation för ditt företag som ett spel: spelare, strategier, ungefärliga utfall och information.</li>
+        <li>Finns det en dominant strategi? Var hamnar branschen om alla följer sitt kortsiktiga intresse?</li>
+        <li>Är spelet engångsbetonat eller upprepat? Vad i branschen höjer eller sänker framtidens vikt?</li>
+        <li>Finns det hot eller löften i branschen som inte är trovärdiga? Har någon gjort ett åtagande som ändrat spelet?</li>
+        <li>Välj en relation med en leverantör eller partner. Vad håller samarbetet uppe, och vad kan få det att brista?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz6"></div>
+    <div class="done"><button class="pri" id="done6">Markera modulen som klar</button><span class="note" id="score6"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 7 ================= -->
+<section class="view" id="v-modul-7">
+  <div class="band"><div class="wrap">
+    <h1>Modul 7: Från strategi till organisation</h1>
+    <p class="lead">En strategi genomförs genom hundratals vardagliga val: vem man anställer, hur man belönar, vad man mäter. Valen måste passa strategin och dessutom varandra. Välj strategi och sex organisatoriska val, och se hur väl helheten fungerar. Kurvan visar vad som händer om ni byter ett val i taget.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="row" style="margin-bottom:10px"><span style="font-weight:600">Strategi:</span><div class="seg" role="group" aria-label="Strategi"><button id="stA" aria-pressed="true">Kostnad och volym</button><button id="stB" aria-pressed="false">Kundnära problemlösning</button></div></div>
+        <div id="orgRows"></div>
+      </div>
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><b id="oPerf" class="cF">–</b><span>Prestanda</span></div>
+          <div class="stat"><b id="oFit">–</b><span>Valen passar varandra</span></div>
+          <div class="stat"><b id="oSup">–</b><span>Valen stöder strategin</span></div>
+        </div>
+        <h3>Byt ett val i taget mot full passform</h3>
+        <div class="fig" style="min-height:220px"><svg id="orgPath" aria-label="Prestanda för varje steg mot full passform"></svg></div>
+        <p id="oMsg" class="okmsg"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>7.1 Strategin sitter i organisationen</h2><button class="say" data-say="#t71">▶ Läs upp</button></div>
+    <div id="t71" class="grid2e">
+      <div>
+        <p>Rebecca Henderson avslutar 15.963 med en sammanfattning av hela kursen. Konkurrensfördelar kommer från tre källor: ett gynnsamt sammanhang (modul 2), strukturella fördelar som skala och unika tillgångar (modul 1 och 3), och <b>organisatoriska förmågor</b>.</p>
+        <p>Strukturella fördelar urholkas ofta, och ibland finns de inte alls. Organisatoriska förmågor kan då vara ett kraftfullt vapen, särskilt när de är inbyggda i allt företaget gör: vilka man anställer, hur man belönar och befordrar, vilka värderingar man försöker leva efter, vilka mått och processer man använder.</p>
+      </div>
+      <div>
+        <p>John Roberts, vars bok <i>The Modern Firm</i> används i kursen, beskriver organisationen med fyra delar, på engelska PARC:</p>
+        <ul>
+          <li><b>Människor:</b> vilka som anställs, deras kunskap och drivkrafter.</li>
+          <li><b>Arkitektur:</b> struktur, gränser, ägande och vem som bestämmer vad.</li>
+          <li><b>Rutiner:</b> processer, mått, styrning och belöningar.</li>
+          <li><b>Kultur:</b> gemensamma värderingar, normer och sätt att se på världen.</li>
+        </ul>
+        <p>De sex valen i verktyget högst upp täcker alla fyra.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>7.2 Delar som förstärker varandra</h2><button class="say" data-say="#t72">▶ Läs upp</button></div>
+    <div id="t72" class="grid2e">
+      <div>
+        <p>Två val är <b>komplement</b> om vart och ett blir mer värt när det andra också görs. Ackordslön fungerar bättre med tydliga mått på individens resultat. Decentraliserade beslut fungerar bättre med medarbetare som har bred kunskap och en kultur av förtroende.</p>
+        <p>Det klassiska exemplet är Lincoln Electric, en amerikansk tillverkare av svetsutrustning som 15.963 tar upp. Företaget kombinerade ackordslön, stora årliga bonusar efter individuell bedömning, i praktiken anställningstrygghet och befordran inifrån. Var för sig är delarna vanliga. Tillsammans gav de en produktivitet som konkurrenterna inte kom i närheten av.</p>
+      </div>
+      <div>
+        <p>Komplementaritet förklarar tre saker:</p>
+        <ul>
+          <li><b>Varför framgång är svår att kopiera.</b> Den som kopierar en enda del, som ackordslönen, får sämre resultat, eftersom delen inte passar resten av organisationen. Det är den sociala komplexiteten från modul 3.</li>
+          <li><b>Varför blandformer fungerar dåligt.</b> Ett halvt system av vardera är ofta sämre än ett helt system som inte passar strategin fullt ut.</li>
+          <li><b>Varför förändring är svår.</b> Den som byter ett element i taget kan få det sämre innan det blir bättre. Kurvan i verktyget visar det.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>7.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs organisationen högst upp in.</p>
+    <div class="cards" id="exps7"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>7.4 Relationella kontrakt i praktiken</h2><button class="say" data-say="#t74">▶ Läs upp</button></div>
+      <div id="t74">
+        <p>Henderson ger i 15.963 ett enkelt test på om ett relationellt kontrakt finns: om du fick veta att motparten försvinner i morgon, skulle du då bete dig annorlunda i dag? Om svaret är nej finns inget relationellt kontrakt, bara vanliga affärer.</p>
+        <p>Hennes reflektioner pekar på flera saker. Företag har nästan alltid <b>många</b> relationella kontrakt, med medarbetare, leverantörer, komplementörer och ibland kunder. De kan vara <b>obalanserade</b>, så att den ena parten har mer att förlora. Och de är mest värda när de är <b>stabila</b>, så att alla ser att det lönar sig mer att hålla dem än att bryta dem.</p>
+        <p>Ett exempel med kunder kommer från ett konsultbolag: löftet att säga till om ett uppdrag är dåligt formulerat eller inte värt att genomföra. Frestelsen att bryta det är tydlig när beläggningen är låg. Därför måste både nyttan och följderna av att bryta det vara kända i hela organisationen. Det är det upprepade spelet från modul 6, inne i företaget.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>7.5 Centralt eller lokalt?</h2><button class="say" data-say="#t75">▶ Läs upp</button></div>
+      <div id="t75">
+        <p>En av de viktigaste frågorna om arkitekturen är vad som ska samordnas centralt och vad som ska beslutas nära kunden. 15.912 visar med Novartis att svaret beror på flera saker samtidigt: var de tekniska framstegen sker, hur produkterna hänger ihop, hur företaget växer och vad ledningen kan. Novartis samlade forskningen centralt, eftersom många sjukdomsområden bygger på samma grundforskning, men lät affärsområdena sköta resten.</p>
+        <p>Global Strategy and Organization (15.220) ställer samma fråga för länder. Ett företag som går utomlands kan bygga på fördelar från hemlandet, som IKEA, eller använda utlandet för att stärka dem. Organisationen måste balansera global samordning mot lokal anpassning, och svaret skiljer sig mellan funktioner. Inköp kan vara globalt samtidigt som sortimentet anpassas lokalt.</p>
+        <p>Det är samma mönster som Hammer kallade att blanda central och lokal styrning i modul 4. Nivå 2 fördjupar den globala strategin.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>7.6 Värre innan bättre</h2><button class="say" data-say="#t76">▶ Läs upp</button></div>
+      <div id="t76">
+        <p>15.963 återkommer flera gånger till att förbättringar ofta blir sämre innan de blir bättre. Resurser flyttas från det dagliga arbetet till förbättringar, nya arbetssätt måste läras in, och delarna passar tillfälligt sämre ihop. Resultatet dyker innan det stiger.</p>
+        <p>Nelson Repenning och John Sterman, båda med i System Dynamics-kursen, beskriver fällan som följer. När resultatet dyker ökar trycket att leverera, förbättringsarbetet prioriteras bort, och organisationen hamnar i en ond cirkel av brandkårsutryckningar. Ingen får beröm för problem som aldrig uppstod.</p>
+        <p>Den som leder en förändring behöver därför förutse dalen, förklara den i förväg och skydda förbättringsarbetet medan den varar. Det kräver förtroende, alltså ännu ett relationellt kontrakt.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>7.7 Kritisera modellen</h2><button class="say" data-say="#t77">▶ Läs upp</button></div>
+      <div id="t77">
+        <ul>
+          <li><b>Två system är en förenkling.</b> Verkliga organisationer har många fler val och fler än två fungerande helheter.</li>
+          <li><b>Passform kan bli fängelse.</b> Ett system där allt passar ihop är också svårt att ändra när strategin måste ändras. Det är kärnstelheten från modul 5.</li>
+          <li><b>Kultur går inte att ställa in.</b> I verktyget är kultur ett reglage. I verkligheten tar den år att förändra och kan inte beslutas.</li>
+          <li><b>Offentlig sektor</b> har ofta mindre frihet att välja belöningar och rekrytering, vilket gör kultur, mått och beslutsrätt desto viktigare.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget företag</h2>
+    <div class="task">
+      <ol>
+        <li>Beskriv företaget med Roberts fyra delar: människor, arkitektur, rutiner och kultur.</li>
+        <li>Passar delarna strategin från modul 1? Passar de varandra? Ge exempel där de krockar.</li>
+        <li>Vilka relationella kontrakt har företaget med medarbetare, leverantörer och kunder? Använd Hendersons test.</li>
+        <li>Vad samordnas centralt och vad beslutas lokalt? Är fördelningen rätt för strategin?</li>
+        <li>Om företaget skulle ändra strategi: vilken dal kan uppstå, och hur länge?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz7"></div>
+    <div class="done"><button class="pri" id="done7">Markera modulen som klar</button><span class="note" id="score7"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 8 ================= -->
+<section class="view" id="v-modul-8">
+  <div class="band"><div class="wrap">
+    <h1>Modul 8: Avslutande strategianalys</h1>
+    <p class="lead">Nu samlar du det du har skrivit om ditt eget företag till en strategianalys med en rekommendation. Skriv direkt i rutorna nedan, eller klistra in från dina tidigare analyser. Texten sparas i den här webbläsaren. När du är klar kopierar du hela rapporten och klistrar in den i ett dokument.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="row" style="margin-bottom:12px">
+          <label for="rCo" style="font-weight:600">Företag</label><input id="rCo" type="text" placeholder="Ditt företag eller din organisation" style="flex:1 1 12em;font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+          <label for="rRi" style="font-weight:600">Jämförs med</label><input id="rRi" type="text" placeholder="Konkurrent eller jämförbar aktör" style="flex:1 1 12em;font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+        </div>
+        <div id="rep"></div>
+      </div>
+      <div class="panel" style="position:sticky;top:76px">
+        <h3>Rapportens status</h3>
+        <div class="bars" id="repBars"></div>
+        <div class="stats">
+          <div class="stat"><b id="repWords">0</b><span>Ord totalt</span></div>
+          <div class="stat"><b id="repDone">0 av 8</b><span>Avsnitt påbörjade</span></div>
+        </div>
+        <div class="row"><button class="pri" id="repCopy">Kopiera hela rapporten</button><button id="repClear">Rensa</button></div>
+        <p class="note" id="repMsg" style="margin-top:10px">Texten finns bara i den här webbläsaren. Kopiera den till ett dokument för att spara den på riktigt.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>8.1 Så skriver du analysen</h2><button class="say" data-say="#t81">▶ Läs upp</button></div>
+      <div id="t81">
+        <p>Uppgiften bygger på två slutuppgifter. I 15.963 skrev studenterna under hela terminen korta analyser av ett framgångsrikt företag och en rival, och samlade dem i en slutrapport. I 15.834 intervjuade de chefer och medarbetare i ett företag och skrev en analys på högst fyra sidor.</p>
+        <p>Rapporten ska vara kort: <b>sex till åtta sidor</b>, varav rekommendationen högst en. Börja med slutsatsen. Läsaren ska förstå din rekommendation efter första stycket, och resten av rapporten ska visa varför den håller.</p>
+        <p>Skriv avsnitten i ordning, men skriv om inledningen sist. Du kommer att förstå företaget bättre när du är klar än när du började.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Bedömning</h2>
+      <p>Använd tabellen för att granska din egen rapport, eller be en kollega göra det.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Kriterium</th><th>Godkänt</th><th>Mycket bra</th></tr></thead>
+        <tbody>
+          <tr><td>Belägg</td><td>Påståenden stöds av fakta</td><td>Siffror, intervjuer och källor används genomgående</td></tr>
+          <tr><td>Begrepp</td><td>Kursens begrepp används rätt</td><td>Begreppen kopplas ihop, till exempel resurser och värdestapel</td></tr>
+          <tr><td>Konkurrenten</td><td>Konkurrenten beskrivs</td><td>Konkurrentens troliga svar ingår i analysen</td></tr>
+          <tr><td>Rekommendation</td><td>Tydliga val</td><td>Val, bortval, risker och vad som ska följas upp</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>8.2 Intervjuguide</h2><button class="say" data-say="#t82">▶ Läs upp</button></div>
+      <div id="t82">
+        <p>Om du kan, gör som i 15.834 och intervjua två eller tre personer i organisationen, gärna på olika nivåer. Frågor som brukar ge mycket:</p>
+        <ol>
+          <li>Varför väljer kunderna er i stället för någon annan?</li>
+          <li>Vad skulle kunderna sakna om ni försvann i morgon?</li>
+          <li>Vad gör ni som konkurrenterna har svårt att kopiera?</li>
+          <li>Vilka affärer eller kunder har ni medvetet tackat nej till?</li>
+          <li>Var i verksamheten fastnar det oftast?</li>
+          <li>Hur reagerar konkurrenterna när ni gör något nytt?</li>
+          <li>Vilken förändring i branschen oroar dig mest?</li>
+          <li>Vad belönas egentligen här, i praktiken?</li>
+        </ol>
+        <p class="note">Ta inte med namn eller känsliga uppgifter i rapporten utan lov.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>8.3 Vanliga fällor</h2><button class="say" data-say="#t83">▶ Läs upp</button></div>
+      <div id="t83">
+        <ul>
+          <li><b>Beskrivning i stället för analys.</b> En lista över vad företaget gör är ingen analys. Fråga alltid varför det ger fördel och hur länge.</li>
+          <li><b>Mål i stället för strategi.</b> "Växa med 10 procent" är inget val. Se modul 1.</li>
+          <li><b>Konkurrenten står still.</b> Varje rekommendation ska prövas mot hur konkurrenten troligen svarar. Se modul 6.</li>
+          <li><b>Organisationen glöms bort.</b> En strategi som kräver förmågor företaget saknar är ingen strategi. Se modul 3 och 7.</li>
+          <li><b>Efterklokhet.</b> Var försiktig med att förklara framgång med egenskaper som du bara letat efter hos vinnaren.</li>
+        </ul>
+        <p>Med pass 8 är nivå 1 klar. Nivå 2 fördjupar varför vissa fördelar varar: relationella kontrakt, plattformar, värdekedjor och global strategi.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="done"><button class="pri" id="done8">Markera modulen som klar</button><span class="note" id="score8"></span></div>
+  </div></div>
+</section>
+
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Bearbetning och svensk sammanställning av material från MIT OpenCourseWare: <a href="https://ocw.mit.edu/courses/15-834-marketing-strategy-spring-2003/">15.834 Marketing Strategy</a> (våren 2003), <a href="https://ocw.mit.edu/courses/15-963-advanced-strategy-spring-2008/">15.963 Advanced Strategy</a> (våren 2008), <a href="https://ocw.mit.edu/courses/14-16-strategy-and-information-spring-2016/">14.16 Strategy and Information</a> (Mihai Manea, våren 2016), <a href="https://ocw.mit.edu/courses/15-769-operations-strategy-spring-2003/">15.769 Operations Strategy</a> (våren 2003), <a href="https://ocw.mit.edu/courses/15-912-technology-strategy-fall-2008/">15.912 Technology Strategy</a> (hösten 2008) och <a href="https://ocw.mit.edu/courses/15-220-global-strategy-and-organization-spring-2012/">15.220 Global Strategy and Organization</a> (våren 2012). Originalmaterialet är licensierat under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, och den här bearbetningen delas under samma licens. Exemplen med affärssystemet och grossisterna är konstruerade för kursen. Fallstudierna från Harvard Business School ingår inte.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('st1_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('st1_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=(x,d=0)=>x.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const draws=[];
+function reg(el,fn){draws.push(fn);const ro=new ResizeObserver(()=>fn());ro.observe(el)}
+
+/* ---------- routing ---------- */
+const views=['oversikt','modul-1','modul-2','modul-3','modul-4','modul-5','modul-6','modul-7','modul-8'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'oversikt';
+  views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);const a=document.querySelector(`.tabs a[data-v="${x}"]`);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  try{speechSynthesis.cancel()}catch(e){}
+  requestAnimationFrame(()=>draws.forEach(f=>f()))}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ---------- route map + progress ---------- */
+const PASS=[['Vad är strategi?','Positionering kontra förmågor','modul-1','m1'],['Var finns vinsten?','Värdeskapande, branschanalys','modul-2','m2'],['Konkurrensfördel och resurser','Resursbaserad syn, varaktighet','modul-3','m3'],['Verksamhetens roll','Processer och processdesign','modul-4','m4'],['Teknik och innovation','S-kurvan, innovatörens dilemma','modul-5','m5'],['Strategiskt tänkande','Spelteori utan matematik','modul-6','m6'],['Från strategi till organisation','Samspel mellan val och struktur','modul-7','m7'],['Avslutning','Strategianalys av ditt företag','modul-8','m8']];
+function renderRoute(){const d=store.get('done',{});$('#route').innerHTML=PASS.map((p,i)=>`<div class="st${p[2]?' pilot':''}"><div class="n">${i+1}</div><h3>${p[0]}</h3><p>${p[1]} · ca 5 h</p>${p[2]?`<a class="chip" href="#${p[2]}">Modul ${i+1}${d[p[3]]?' ✓':''}</a>`:'<span class="chip g">Kommer</span>'}</div>`).join('')}
+const DONE=[['#done1','m1'],['#done2','m2'],['#done3','m3'],['#done4','m4'],['#done5','m5'],['#done6','m6'],['#done7','m7'],['#done8','m8']];
+function prog(){const d=store.get('done',{});const n=DONE.filter(x=>d[x[1]]).length;$('#prog').textContent=`${n} av ${DONE.length} moduler klara`;
+  DONE.forEach(([b,k])=>{$('#ck'+k.slice(1)).textContent=d[k]?'✓':'';$(b).textContent=d[k]?'Klar ✓ (klicka för att ångra)':'Markera modulen som klar'});renderRoute()}
+DONE.forEach(([b,k])=>$(b).addEventListener('click',()=>{const d=store.get('done',{});d[k]=!d[k];store.set('done',d);prog()}));
+
+/* ---------- speech ---------- */
+let speaking=null;
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{
+  try{const ss=window.speechSynthesis;if(!ss)throw 0;
+    if(speaking===b){ss.cancel();speaking=null;b.textContent='▶ Läs upp';return}
+    ss.cancel();document.querySelectorAll('[data-say]').forEach(x=>x.textContent='▶ Läs upp');
+    const u=new SpeechSynthesisUtterance($(b.dataset.say).innerText.replace(/[−]/g,' minus ').replace(/[δ]/g,' delta ').replace(/[≥]/g,' minst '));u.lang='sv-SE';
+    const v=ss.getVoices().find(v=>/^sv/i.test(v.lang));if(v)u.voice=v;
+    u.onend=()=>{b.textContent='▶ Läs upp';speaking=null};speaking=b;b.textContent='■ Stoppa';ss.speak(u);
+  }catch(e){b.textContent='Uppläsning stöds inte här'}
+}));
+
+/* ---------- quiz ---------- */
+function quiz(el,key,Q,scoreEl){
+  const saved=store.get('q_'+key,{});
+  el.innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="${key}${i}" value="${j}" ${saved[i]===j?'checked':''}> ${o}</label>`).join('')}<div class="fb" id="${key}fb${i}"></div></div>`).join('');
+  const upd=()=>{const s=store.get('q_'+key,{});let r=0,n=0;Q.forEach((q,i)=>{if(s[i]!=null){n++;const ok=s[i]===q.a;if(ok)r++;const f=$('#'+key+'fb'+i);f.className='fb on '+(ok?'r':'w');f.textContent=(ok?'Rätt. ':'Inte riktigt. ')+q.w}});scoreEl.textContent=n?`${r} av ${Q.length} rätt`:''};
+  el.addEventListener('change',e=>{const m=e.target.name.match(/(\d+)$/);const s=store.get('q_'+key,{});s[+m[1]]=+e.target.value;store.set('q_'+key,s);upd()});upd();
+}
+function cards(el,E,apply){
+  el.innerHTML=E.map((e,i)=>`<div class="card"><h3>${e.h}</h3><p>${e.q}</p><div class="q" style="border:0;padding:0;margin:0">${e.o.map((o,j)=>`<label><input type="radio" name="${el.id}${i}" value="${j}"> ${o}</label>`).join('')}</div><div class="row" style="margin-top:8px"><button class="pri" data-ex="${i}">Kör experimentet</button></div><div class="ans" id="${el.id}a${i}"></div></div>`).join('');
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-ex]');if(!b)return;const i=+b.dataset.ex,x=E[i];const v=document.querySelector(`input[name=${el.id}${i}]:checked`);const a=$('#'+el.id+'a'+i);a.className='ans on';
+    if(!v){a.innerHTML='<span class="cU">Gissa först, välj ett alternativ.</span>';return}
+    a.textContent=(+v.value===x.a?'Rätt gissat. ':'Experimentet visar något annat. ')+x.w;apply(x)});
+}
+
+const toTop=id=>$('#'+id+' .band').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+/* ================= MODUL 1: marknadsandelar ================= */
+const S={A:$('#sA'),G:$('#sG'),Q:$('#sQ')};const SDEF={A:2,G:1.5,Q:0};
+function simShare(){let s=.5+ +S.A.value/100;const g=+S.G.value,cb=+S.Q.value/100,dt=.25,pts=[];
+  for(let k=0;k<=80;k++){if(k%2===0)pts.push([k*dt,s]);const a=Math.pow(s,g),b=Math.pow(1-s,g)*(1+cb);s+=(a/(a+b)-s)/3*dt}
+  return pts}
+function drawShare(){
+  $('#osA').textContent='+'+S.A.value+' p.e.';$('#osG').textContent=+S.G.value===0?'Inga':fmt(+S.G.value,1);$('#osQ').textContent='+'+S.Q.value+' %';
+  const pts=simShare(),end=pts[pts.length-1][1];
+  $('#sEnd').textContent=fmt(end*100)+' %';$('#sGap').textContent=(end>=.5?'+':'')+fmt((2*end-1)*100)+' p.e.';
+  const g=+S.G.value,q=+S.Q.value,a=+S.A.value,m=$('#sMsg');m.className='okmsg';
+  if(g<1&&q>0&&end<.5)m.textContent='Utan starka förstärkande effekter vinner det bättre erbjudandet. Försprånget försvinner och B:s förmåga avgör.';
+  else if(g<1)m.textContent=`Utan starka förstärkande effekter dras andelarna mot ett jämviktsläge. Ett försprång på ${a} procentenheter håller inte i sig.`;
+  else if(q>0&&end>.5){m.className='warn';m.textContent='Inlåsning: B har det bättre erbjudandet, men A:s försprång förstärks av sig självt. Historien slår kvaliteten.'}
+  else if(end>.5)m.textContent='De förstärkande slingorna förstorar ett litet försprång till en dominerande position, utan att A är bättre.';
+  else m.textContent='B:s förmåga räcker för att vända försprånget innan slingorna låser marknaden.';
+  const s=$('#shareChart'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=46,R=14,T=14,B=34,w=W-L-R,h=H-T-B,X=x=>L+x/20*w,Y=y=>T+h-y*h;
+  let o='';[0,.25,.5,.75,1].forEach(y=>{o+=`<line x1="${L}" x2="${L+w}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" ${y===.5?'stroke-dasharray="4 4"':''}/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${y*100} %</text>`});
+  (W<520?[0,10,20]:[0,5,10,15,20]).forEach(x=>{o+=`<text x="${X(x)}" y="${T+h+18}" text-anchor="middle">${x}</text>`});
+  o+=`<text x="${L+w}" y="${H-2}" text-anchor="end">år</text>`;
+  const path=f=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(f(p[1])).toFixed(1)).join('');
+  o+=`<path d="${path(v=>1-v)}" fill="none" stroke="var(--hot)" stroke-width="2.5"/><path d="${path(v=>v)}" fill="none" stroke="var(--water)" stroke-width="3"/>`;
+  o+=`<text x="${X(20)-4}" y="${Y(end)+(end>=.5?-8:16)}" text-anchor="end" style="fill:var(--water);font-weight:600">A ${fmt(end*100)} %</text><text x="${X(20)-4}" y="${Y(1-end)+(end<.5?-8:16)}" text-anchor="end" style="fill:var(--hot);font-weight:600">B ${fmt((1-end)*100)} %</text>`;
+  s.innerHTML=o}
+function setS(v){Object.keys(v).forEach(k=>S[k].value=v[k]);drawShare()}
+Object.values(S).forEach(e=>e.addEventListener('input',drawShare));
+$('#sReset').addEventListener('click',()=>setS(SDEF));
+reg($('#shareChart'),drawShare);
+
+cards($('#exps1'),[
+ {h:'a) Inga förstärkande effekter',q:'A börjar med 2 procentenheters försprång. Det finns inga skalfördelar eller nätverkseffekter, och erbjudandena är lika bra. Var hamnar A efter 20 år?',o:['Kvar på 52 %','Tillbaka på 50 %','Över 80 %'],a:1,set:{A:2,G:0,Q:0},w:'Utan förstärkande slingor finns inget som håller kvar försprånget. Kunderna väljer efter erbjudandet, och eftersom erbjudandena är lika jämnas andelarna ut. I sådana branscher måste fördelar ständigt förnyas.'},
+ {h:'b) Starka förstärkande effekter',q:'Samma försprång på 2 procentenheter, men nu med starka skal- och nätverkseffekter. Var hamnar A?',o:['Ungefär 52 %','Omkring 60 %','Över 80 %'],a:2,set:{A:2,G:1.5,Q:0},w:'A når omkring 85 procent. Varje liten ökning i andel gör A mer attraktivt, vilket ger mer andel. Ett försprång som kan ha berott på ren tur blir en dominerande position. Det förklarar en del av gåtan i 1.1.'},
+ {h:'c) Bättre men senare',q:'B har ett 10 procent bättre erbjudande, men A fick 6 procentenheters försprång. Effekterna är starka. Vem leder efter 20 år?',o:['B, eftersom erbjudandet är bättre','A, eftersom försprånget förstärks','De delar lika'],a:1,set:{A:6,G:1.5,Q:10},w:'A leder med omkring 80 procent. När slingorna är starka låses marknaden av den som kom först, även mot ett bättre erbjudande. Prova att minska A:s försprång till 4: då hinner B vända. Tidpunkten kan alltså vara lika viktig som kvaliteten.'}
+],x=>{setS(x.set);toTop('v-modul-1')});
+
+quiz($('#quiz1'),'m1',[
+ {q:'Vad visar lönsamhetsstudierna som 15.963 sammanfattar?',o:['Att branschen förklarar nästan all skillnad i lönsamhet','Att omkring 30 % av variationen beror på det enskilda företaget och att mycket förblir oförklarat','Att skillnader mellan företag försvinner inom ett år'],a:1,w:'Företagseffekterna är betydande, de bästa ligger ofta kvar i toppen i 5–10 år, och 35–55 % av variationen förblir oförklarad.'},
+ {q:'Vilket är ett exempel på en fördel som bygger på position snarare än förmåga?',o:['Ett produktionssystem med mycket få fel','Flest användare på en plattform där användarna drar till sig fler användare','Medarbetare som löser problem tillsammans'],a:1,w:'Nätverkseffekter är en positionsfördel: värdet sitter i läget på marknaden, inte i hur väl organisationen arbetar.'},
+ {q:'Vad händer i simulatorn när de förstärkande effekterna är starka?',o:['Små skillnader vid start kan växa till stora och bestående skillnader','Andelarna dras alltid mot 50 %','Det bättre erbjudandet vinner alltid'],a:0,w:'Förstärkande slingor förstorar skillnader. Därför kan historien, och ibland ren tur, avgöra vem som leder.'},
+ {q:'Vilket av följande är en strategi enligt kursens definition?',o:['"Vi ska bli marknadsledande i Norrland till 2030"','"Vi säljer bara till medelstora grossister, med ett system som kräver minimal anpassning, och avstår från storkunder"','"Vi ska sänka kostnaderna med 10 %"'],a:1,w:'Det andra alternativet är en sammanhållen uppsättning val med tydliga bortval. Det första är ett mål och det tredje en effektiviseringsplan.'},
+ {q:'Vad menar 15.963 med relationella kontrakt?',o:['Juridiskt bindande avtal med leverantörer','Förtroendebaserade relationer som gör att organisationen kan agera långsiktigt och ta itu med problem','Kundavtal med automatisk förlängning'],a:1,w:'Relationella kontrakt bärs av förtroende och gemensam förståelse, inte av juridik. Logiken är densamma som i det upprepade spelet i modul 6.'}
+],$('#score1'));
+
+/* ================= MODUL 3: resurstestet ================= */
+const RT=[['imit','Svår att imitera'],['dur','Varaktig'],['appr','Ni fångar värdet'],['subst','Svår att ersätta'],['sup','Överlägsen']];
+const RP=[
+ {n:'Kundrelationer hos en regional grossist',v:[4,4,4,3,3],t:'Relationer byggda under många år är svåra att kopiera och varar så länge de vårdas. Men e-handel och nationella aktörer erbjuder alternativ, och relationerna är inte självklart bättre än konkurrentens.'},
+ {n:'Patent på ett läkemedel, 5 år kvar',v:[5,2,5,3,5],t:'Patentet skyddar effektivt mot kopior och ger hela värdet till ägaren, men bara tills det löper ut. Därefter tar generika över. Andra läkemedel kan dessutom behandla samma sjukdom.'},
+ {n:'Stjärnkonsult som bär kundrelationerna',v:[4,3,1,3,5],t:'Konsulten är överlägsen och svår att ersätta på kort sikt, men det är konsulten som fångar värdet. Hen kan kräva högre lön eller gå till en konkurrent och ta kunderna med sig.'},
+ {n:'Eget, specialanpassat affärssystem',v:[2,2,4,1,2],t:'Ett anpassat system känns unikt, men standardsystem ger i regel samma nytta, och tekniken åldras snabbt. Det är sällan en källa till fördel, och ofta en kostnad.'},
+ {n:'Toyotas produktionssystem',v:[5,5,4,4,5],t:'Ett system av många samverkande arbetssätt, byggt under årtionden och burit av förtroende mellan ledning och medarbetare. Det har studerats öppet i decennier men är ändå svårt att kopiera.'},
+ {n:'Starkt varumärke inom dagligvaror',v:[4,4,5,3,4],t:'Ett varumärke byggs under lång tid och ägs av företaget. Det svaga ledet är ersättning: butikernas egna märken blir allt bättre och billigare.'},
+ {n:'Egen resurs',v:[3,3,3,3,3],t:'Bedöm din egen resurs. Fundera på vad som skulle krävas för att höja den svagaste poängen.'}];
+let rv=RP[0].v.slice();
+$('#rPre').innerHTML=RP.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+$('#rCtl').innerHTML='<h3>Din bedömning</h3>'+RT.map((t,i)=>`<div class="ctl"><label for="r${i}">${t[1]} <output id="or${i}"></output></label><input type="range" id="r${i}" min="1" max="5" step="1"></div>`).join('')+'<p class="note">1 = mycket svag, 5 = mycket stark</p>';
+const LV=['','Mycket svag','Svag','Medel','Stark','Mycket stark'];
+function drawRes(){const i=+$('#rPre').value,p=RP[i];
+  RT.forEach((t,j)=>{$('#r'+j).value=rv[j];$('#or'+j).textContent=rv[j]+' · '+LV[rv[j]]});
+  const mn=Math.min(...rv),wl=RT.filter((t,j)=>rv[j]===mn).map(t=>`"${t[1]}"`);
+  const weak=wl.length>2?[`${wl.length} av 5 test, som alla ligger på ${mn}`]:[(wl.length>1?'testen ':'testet ')+wl.join(' och ')];
+  $('#rBars').innerHTML=RT.map((t,j)=>`<div class="br"><span>${t[1]}</span><div class="tr"><i style="width:${rv[j]/5*100}%;background:${rv[j]===mn?'var(--hot)':'var(--water)'}"></i></div><span class="v">${rv[j]} / 5</span></div>`).join('');
+  const nm=i===RP.length-1?($('#rName').value.trim()||'Din resurs'):p.n,v=$('#rVerdict');v.textContent='';
+  const b=document.createElement('b');b.textContent=nm+': ';v.appendChild(b);
+  if(mn>=4){v.className='okmsg';v.append('varaktig konkurrensfördel. Alla fem test klaras väl.')}
+  else if(mn===3){v.className='okmsg';v.append(`en fördel, men med svagheter i ${weak.join(' och ')}. Bevaka ${wl.length>1?'dem':'den'}.`)}
+  else{v.className='warn';v.append(`ingen varaktig fördel. Det fallerar på ${weak.join(' och ')}, och styrkan i övrigt hjälper inte.`)}
+  $('#rNote').textContent=p.t;$('#rName').style.display=i===RP.length-1?'':'none'}
+$('#rPre').addEventListener('change',()=>{rv=RP[+$('#rPre').value].v.slice();drawRes()});
+$('#rName').addEventListener('input',drawRes);
+$('#rCtl').addEventListener('input',e=>{const m=e.target.id.match(/^r(\d)$/);if(m){rv[+m[1]]=+e.target.value;drawRes()}});
+function setRes(i){$('#rPre').value=String(i);rv=RP[i].v.slice();drawRes()}
+
+cards($('#exps3'),[
+ {h:'a) Stjärnkonsulten',q:'En konsultfirma har en konsult som kunderna efterfrågar med namn. Vem fångar på sikt mest av det värde konsulten skapar?',o:['Konsultfirman','Konsulten själv','Kunderna'],a:1,r:2,w:'Konsulten kan förhandla upp sin lön eller byta arbetsgivare och ta kunderna med sig. Resursen klarar nästan alla test men fallerar på värdefångst. Firmor försöker därför binda kundrelationer till team och metoder snarare än till enskilda personer.'},
+ {h:'b) Ett system alla får titta på',q:'Toyota har i årtionden låtit konkurrenter besöka fabrikerna, och produktionssystemet finns beskrivet i mängder av böcker. Varför har det ändå varit så svårt att kopiera?',o:['Viktiga delar är hemliga patent','Det består av många samverkande arbetssätt och förtroende som byggts upp över tid','Det fungerar bara i japansk kultur'],a:1,r:4,w:'Det som syns, verktyg och metoder, är bara en del. Resten är social komplexitet och historia: förtroende mellan ledning och medarbetare och många små arbetssätt som förstärker varandra. Det är samma sak som 15.963 kallar relationella kontrakt. Att systemet har införts med framgång utanför Japan visar att det inte handlar om nationell kultur.'},
+ {h:'c) Patentet',q:'Ett läkemedelsbolag tjänar mycket på ett patenterat läkemedel. Patentet löper ut om fem år. Vilket test fallerar resursen på?',o:['Svår att imitera','Varaktig','Överlägsen'],a:1,r:1,w:'Patentet hindrar imitation så länge det gäller, men skyddet har ett slutdatum. Bolagets strategiska fråga är därför hur det ska använda de kommande fem åren för att bygga nästa resurs, till exempel forskningsförmåga, relationer med vården eller ett nytt patent.'}
+],x=>{setRes(x.r);toTop('v-modul-3')});
+
+quiz($('#quiz3'),'m3',[
+ {q:'En resurs kan köpas av alla på öppen marknad till marknadspris. Vad innebär det?',o:['Den ger en stark fördel eftersom den är lätt att få','Den ger ingen fördel, eftersom priset redan motsvarar dess värde och alla kan skaffa den','Den ger fördel om man köper den först'],a:1,w:'15.834 betonar att fördelar uppstår där resurser inte är prissatta fullt ut. Annars tar säljaren hem värdet.'},
+ {q:'En resurs får 5, 5, 5, 5 och 1 i resurstestet. Hur bedöms den?',o:['Mycket stark, snittet är 4,2','Ingen varaktig fördel, eftersom den svagaste länken avgör','Medelstark'],a:1,w:'Testen kan inte vägas ihop. Ett enda fallerande test, till exempel att någon annan fångar värdet, räcker för att fördelen uteblir.'},
+ {q:'Vad menas med att orsakerna är oklara?',o:['Ingen vet exakt vad som ger fördelen, så konkurrenterna vet inte vad de ska kopiera','Företaget vill inte berätta','Resursen är ny'],a:0,w:'När inte ens företaget självt kan peka ut orsaken blir imitation svår, men det blir också svårt att vårda och föra över fördelen.'},
+ {q:'Vad gäller enligt 15.834 när en resurs kan användas för att bygga en annan?',o:['Det lönar sig att vänta och se','Tiden är avgörande, och den som börjar först får försprång i båda','Det spelar ingen roll i vilken ordning de byggs'],a:1,w:'Det är en förstärkande slinga av samma slag som i modul 1: försprång i den ena resursen ger försprång i den andra.'},
+ {q:'Vad är enligt 15.834 det största hotet mot många marknadsledare?',o:['Mindre konkurrenter med lägre priser','Byte av affärsformat som gör ledarens resurser mindre relevanta','Nya lagar'],a:1,w:'När affärsformatet byts, som när e-handel ersatte butiker, kan resurser som var avgörande plötsligt tappa sitt värde.'}
+],$('#score3'));
+
+/* ================= MODUL 4: orderflödet ================= */
+const STEPS=[['Registrera order','Sälj',.25,4],['Kreditkontroll','Ekonomi',.25,8],['Kontrollera lagersaldo','Inköp',.25,4],['Skicka orderbekräftelse','Kundtjänst',.25,8],['Plock och pack','Lager',1,16],['Leverans','Transport',.5,24],['Fakturering','Ekonomi',.25,0]];
+const PAT=[['web','Arbete till kunden: kunden beställer i en webbportal med saldo och bekräftelse direkt'],['early','Besluta tidigt: kreditgränser sätts i förväg'],['integ','En ansvarig: en ordersamordnare sköter steg 1–4 i ett svep'],['par','Gör parallellt: fakturan skickas när varan lämnar lagret'],['fast','Bara snabbare: automatisera så att varje arbetssteg tar halva tiden']];
+const PON={};
+$('#pTog').innerHTML=PAT.map(p=>`<label style="display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer"><input type="checkbox" id="pt-${p[0]}" style="width:20px;height:20px;margin-top:2px;flex:none"> <span>${p[1]}</span></label>`).join('');
+PAT.forEach(p=>$('#pt-'+p[0]).addEventListener('change',e=>{PON[p[0]]=e.target.checked;drawProc()}));
+function proc(){
+  const auto=i=>(PON.web&&(i===0||i===2||i===3))||(PON.early&&i===1);
+  const own=i=>PON.integ&&i<=3?'Ordersamordnare':STEPS[i][1];
+  const act=STEPS.map((s,i)=>i).filter(i=>!auto(i));
+  let t=0,work=0,hand=0;const rows=[];
+  act.forEach((i,k)=>{const s=STEPS[i],w=PON.fast?s[2]/2:s[2],nx=act[k+1];
+    let start=t;if(PON.par&&i===6){const r5=rows.find(r=>r.i===5);if(r5)start=r5.s}
+    let q=nx==null?0:s[3];if(PON.integ&&i<=2&&nx<=3)q=0;if(PON.par&&i===5)q=0;
+    rows.push({i,s:start,w,q});work+=w;
+    if(nx!=null&&own(nx)!==own(i))hand++;
+    t=Math.max(t,start+w+q)});
+  const lead=Math.max(...rows.map(r=>r.s+r.w+r.q));
+  return {rows,lead,work,hand,auto}}
+const fh=h=>h>=24?fmt(h/24,1)+' dygn':fmt(h,h<10?2:1)+' h';
+function drawProc(){const r=proc();
+  $('#pLead').textContent=fh(r.lead);$('#pEff').textContent=fmt(r.work/r.lead*100,1)+' %';$('#pHand').textContent=r.hand;$('#pErr').textContent=fmt((1-Math.pow(.98,r.hand))*100,1)+' %';
+  PAT.forEach(p=>{$('#pt-'+p[0]).checked=!!PON[p[0]]});
+  const s=$('#gantt'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const nar=W<520,L=nar?112:176,R=12,T=8,B=30,w=W-L-R,rh=(H-T-B)/7,X=h=>L+h/72*w;
+  let o='';[0,24,48,72].forEach(h=>{o+=`<line x1="${X(h)}" x2="${X(h)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${X(h)}" y="${H-10}" text-anchor="${h===72?'end':h?'middle':'start'}">${h?h/24+' dygn':'0'}</text>`});
+  o+=`<line x1="${X(r.lead)}" x2="${X(r.lead)}" y1="${T}" y2="${H-B}" stroke="var(--hot)" stroke-width="2"/><text x="${X(r.lead)+(r.lead>50?-4:4)}" y="${H-B-4}" text-anchor="${r.lead>50?'end':'start'}" style="fill:var(--hot);font-weight:600">Klar</text>`;
+  STEPS.forEach((st,i)=>{const y=T+i*rh,row=r.rows.find(x=>x.i===i);
+    o+=`<text x="${L-8}" y="${y+rh/2-2}" text-anchor="end" style="fill:var(--ink);font-weight:600">${nar?st[0].split(' ')[0]:st[0]}</text><text x="${L-8}" y="${y+rh/2+13}" text-anchor="end">${PON.integ&&i<=3&&!r.auto(i)?'Ordersamordnare':st[1]}</text>`;
+    if(!row){o+=`<text x="${L+6}" y="${y+rh/2+4}" style="fill:var(--ok);font-weight:600">${i===1?'Automatiskt mot kreditgräns':'Kunden gör det själv i portalen'}</text>`;return}
+    const bh=Math.min(22,rh*.5),by=y+(rh-bh)/2;
+    o+=`<rect x="${X(row.s)}" y="${by}" width="${Math.max(3,X(row.s+row.w)-X(row.s))}" height="${bh}" rx="3" fill="var(--water)"/>`;
+    if(row.q>0)o+=`<rect x="${X(row.s+row.w)}" y="${by+bh*.25}" width="${X(row.s+row.w+row.q)-X(row.s+row.w)}" height="${bh*.5}" rx="3" fill="var(--mut)" opacity=".35"/><text x="${Math.min(X(row.s+row.w+row.q)+4,W-R-30)}" y="${by+bh/2+4}">${row.q} h</text>`});
+  s.innerHTML=o}
+function setProc(o){PAT.forEach(p=>PON[p[0]]=!!o[p[0]]);drawProc()}
+reg($('#gantt'),drawProc);
+
+/* dödsspiralen */
+const REG=[['Öst',100,30,10],['Central',100,30,30],['Väst',100,30,50]];let open=[1,1,1];
+function drawSpiral(){const n=open.reduce((a,b)=>a+b,0),fo=n?90/n:0;let tot=[0,0,0,0,0];
+  const rows=REG.map((r,i)=>{if(!open[i])return `<tr><td>${r[0]}</td><td colspan="5" class="note">Nedlagd</td><td></td></tr>`;const res=r[1]-r[2]-r[3]-fo;tot=[tot[0]+r[1],tot[1]+r[2],tot[2]+r[3],tot[3]+fo,tot[4]+res];
+    return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${fmt(fo)}</td><td class="n" style="font-weight:600;color:${res<0?'var(--hot)':'var(--ok)'}">${fmt(res)}</td><td><button data-close="${i}" style="min-height:36px;padding:0 10px;font-size:13px">Lägg ned</button></td></tr>`}).join('');
+  if(!n)tot[4]=-90;
+  $('#spiral').innerHTML=`<thead><tr><th>Region</th><th class="n">Försälj.</th><th class="n">Direkta</th><th class="n">Transp.</th><th class="n">FoU</th><th class="n">Resultat</th><th></th></tr></thead><tbody>${rows}<tr><td><b>Totalt</b></td><td class="n">${tot[0]}</td><td class="n">${tot[1]}</td><td class="n">${tot[2]}</td><td class="n">${fmt(tot[3]||90)}</td><td class="n"><b>${fmt(tot[4])}</b></td><td></td></tr></tbody>`;
+  const m=$('#spMsg');
+  if(n===3){m.className='okmsg';m.textContent='Miljoner kronor. Väst går med 10 miljoner i förlust. Ledningen vill lägga ned Väst.'}
+  else{m.className='warn';m.textContent=n===0?'Allt är nedlagt, men forskningskostnaden på 90 miljoner finns kvar. Felet låg i att en gemensam kostnad fördelades som om den försvann med regionen.':`Företagets totala resultat är nu ${fmt(tot[4])} miljoner, mot 30 när alla tre fanns. Forskningen kostar fortfarande 90 och fördelas på färre regioner, så ${n===2?'nästa region ser olönsam ut':'den sista regionen går med förlust'}. ${REG.filter((r,i)=>!open[i]).map(r=>r[0]+' bidrog med '+(r[1]-r[2]-r[3])).join(' och ')} till de gemensamma kostnaderna innan nedläggningen.`}}
+$('#spiral').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(!b)return;open[+b.dataset.close]=0;drawSpiral()});
+$('#spReset').addEventListener('click',()=>{open=[1,1,1];drawSpiral()});
+
+cards($('#exps4'),[
+ {h:'a) Bara snabbare',q:'Ni automatiserar så att varje arbetssteg tar halva tiden, men processen är oförändrad. Hur mycket kortare blir ledtiden?',o:['Ungefär hälften','Drygt en timme','Ungefär ett dygn'],a:1,set:{fast:1},w:'Arbetet tar bara knappt tre timmar av nästan tre dygn. Att halvera arbetstiden sparar knappt en och en halv timme. Det är Hammers poäng: att automatisera en dålig process ger lite.'},
+ {h:'b) En ansvarig och kreditgränser',q:'En ordersamordnare sköter registrering, saldokontroll och bekräftelse, och kreditkontrollen ersätts av gränser som sätts i förväg. Hur mycket kortare blir ledtiden?',o:['Den halveras','Omkring 16 timmar','Den är oförändrad'],a:1,set:{integ:1,early:1},w:'Ledtiden kortas med drygt 16 timmar, och antalet överlämningar minskar. Den största väntan finns kvar längre fram, i lagret och vid fakturering. Förändringar i början av flödet hjälper, men man måste se hela processen.'},
+ {h:'c) Alla fyra mönstren',q:'Ni använder webbportal, kreditgränser, en ansvarig och parallell fakturering. Hur stor andel av ledtiden är nu arbete?',o:['Under 5 %','Omkring 10 %','Över 50 %'],a:1,set:{web:1,early:1,integ:1,par:1},w:'Ledtiden har gått från knappt tre dygn till under ett dygn, men bara omkring 10 procent är arbete. Kön till plock dominerar. Nästa steg vore att se på lagrets flöde, till exempel plock flera gånger per dag.'}
+],x=>{setProc(x.set);toTop('v-modul-4')});
+
+quiz($('#quiz4'),'m4',[
+ {q:'Vad är en process enligt Hammer?',o:['Allt arbete inom en avdelning','En organiserad grupp relaterade uppgifter som tillsammans skapar ett resultat av värde för kunden','En rutinbeskrivning i kvalitetssystemet'],a:1,w:'Processen går från början till slut, tvärs över avdelningar, och definieras av resultatet för kunden.'},
+ {q:'Varför ger det ofta lite att bara göra varje arbetssteg snabbare?',o:['För att arbetet bara är en liten del av ledtiden, resten är väntan mellan steg','För att medarbetarna inte vill','För att IT-system alltid är långsamma'],a:0,w:'I orderflödet är arbetet under 5 procent av ledtiden. Det mesta av tiden går åt till väntan och överlämningar.'},
+ {q:'Vad menade Skinner 1969?',o:['Att lean är bäst för alla','Att varje produktionssystem innebär avvägningar och måste utformas efter strategin','Att verksamheten inte påverkar strategin'],a:1,w:'Inget system är bäst på allt. Lean utmanade det genom att förbättra flera mål samtidigt, men valet av position kvarstår.'},
+ {q:'I dödsspiralen läggs den olönsamma regionen ned. Varför blir företaget sämre?',o:['För att försäljningen i de andra regionerna minskar','För att den gemensamma kostnaden finns kvar och nu bärs av färre regioner','För att transporterna blir dyrare'],a:1,w:'Väst gav ett positivt bidrag till de gemensamma kostnaderna. Felet var att fördela en fast, gemensam kostnad som om den försvann med regionen.'},
+ {q:'Vilket påstående stämmer bäst med Porter och lean tillsammans?',o:['Operativ förträfflighet räcker som strategi','Lean flyttar gränsen för vad som är möjligt, men strategin avgör var man vill stå','Strategi och verksamhet har inget med varandra att göra'],a:1,w:'Alla kan införa samma metoder. Försprång kräver dessutom val som skiljer en från konkurrenterna.'}
+],$('#score4'));
+
+/* ================= MODUL 5: S-kurvor ================= */
+const SC={k:$('#kN'),l:$('#lN'),g:$('#gD'),y:$('#yS')};const SCD={k:.35,l:180,g:1,y:20};
+const oldP=t=>100/(1+Math.exp(-.3*(t+4))),newP=(t,k,l)=>l/(1+Math.exp(-k*(t-14)));
+function drawS(){const k=+SC.k.value,l=+SC.l.value,g=+SC.g.value,ys=+SC.y.value,need=t=>60+g*t;
+  $('#okN').textContent=k<.25?'Långsam':k<.45?'Medel':'Snabb';$('#olN').textContent=l;$('#ogD').textContent=fmt(g,2);$('#oyS').textContent=ys;
+  let tM=null,tP=null;for(let t=0;t<=30.001;t+=.1){const n=newP(t,k,l);if(tM==null&&n>=need(t))tM=t;if(tP==null&&n>=oldP(t))tP=t}
+  $('#sMain').textContent=tM==null?'Aldrig':'År '+fmt(tM);$('#sPass').textContent=tP==null?'Aldrig':'År '+fmt(tP);
+  const m=$('#sDec');
+  if(tM==null){m.className='okmsg';m.textContent=`Den nya tekniken räcker aldrig för huvudmarknaden inom 30 år. Den förblir en nisch, och ett byte år ${ys} vore en satsning på den nischen.`}
+  else if(ys>tM){m.className='warn';m.textContent=`För sent: den nya tekniken har räckt för huvudmarknaden i ${fmt(ys-tM)} år när ni byter. Nykomlingarna har redan tagit kunderna och byggt erfarenhet.`}
+  else if(ys<tM-6){m.className='okmsg';m.textContent=`Tidigt: tekniken är långt från kundernas krav år ${ys}. Satsningen kostar och era kunder vill inte ha den, men ni hinner lära er före konkurrenterna.`}
+  else{m.className='okmsg';m.textContent=`Lagom: ni byter ${fmt(tM-ys)} år innan den nya tekniken räcker för huvudmarknaden. Det kräver att ni satsar medan den fortfarande är sämre för era bästa kunder.`}
+  const s=$('#scurve'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const ymax=Math.ceil(Math.max(l,need(30),110)/50)*50,L=40,R=12,T=12,B=30,w=W-L-R,h=H-T-B,X=t=>L+t/30*w,Y=v=>T+h-Math.min(v,ymax)/ymax*h;
+  let o='';for(let v=0;v<=ymax;v+=50)o+=`<line x1="${L}" x2="${L+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  (W<520?[0,15,30]:[0,5,10,15,20,25,30]).forEach(t=>{o+=`<text x="${X(t)}" y="${H-10}" text-anchor="${t===30?'end':'middle'}">${t===30?'30 år':t}</text>`});
+  const path=f=>{let d='';for(let t=0;t<=30.001;t+=.25)d+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1);return d};
+  o+=`<path d="${path(need)}" fill="none" stroke="var(--water)" stroke-width="2" stroke-dasharray="6 5"/><path d="${path(oldP)}" fill="none" stroke="var(--mut)" stroke-width="3"/><path d="${path(t=>newP(t,k,l))}" fill="none" stroke="var(--hot)" stroke-width="3"/>`;
+  if(tM!=null)o+=`<circle cx="${X(tM)}" cy="${Y(need(tM))}" r="6" fill="var(--hot)"/>`;
+  o+=`<line x1="${X(ys)}" x2="${X(ys)}" y1="${T}" y2="${T+h}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(ys)+(ys>24?-6:6)}" y="${T+14}" text-anchor="${ys>24?'end':'start'}" style="fill:var(--ink);font-weight:600">Byte år ${ys}</text>`;
+  s.innerHTML=o}
+function setSC(v){Object.keys(v).forEach(k=>SC[k].value=v[k]);drawS()}
+Object.values(SC).forEach(e=>e.addEventListener('input',drawS));
+reg($('#scurve'),drawS);
+
+cards($('#exps5'),[
+ {h:'a) Ett lågt tak',q:'Den nya teknikens tak är 120 och kundernas krav ökar snabbt, 3 per år. När räcker den för huvudmarknaden?',o:['Omkring år 10','Omkring år 20','Aldrig inom 30 år'],a:2,set:{k:.35,l:120,g:3,y:20},w:'Kraven springer ifrån tekniken. Den passerar den gamla tekniken men räcker ändå aldrig för huvudmarknaden. Alla nya tekniker blir inte disruptiva: det avgörande är förbättringstakten jämfört med kundernas krav.'},
+ {h:'b) Tillräckligt bra',q:'Med standardinställningarna: vad händer först?',o:['Den nya tekniken räcker för huvudmarknaden','Den nya tekniken blir bättre än den gamla','Båda samtidigt'],a:0,set:{k:.35,l:180,g:1,y:20},w:'Den nya tekniken räcker för kunderna innan den blir bättre än den gamla. Christensens poäng är att den inte behöver vara bäst, bara tillräckligt bra, och ofta billigare eller enklare.'},
+ {h:'c) Att vänta på bevis',q:'Det etablerade företaget väntar tills den nya tekniken är bättre än den gamla på alla sätt och byter först år 20. Hur går det?',o:['Lagom, de byter när det är bevisat','För sent','För tidigt'],a:1,set:{k:.35,l:180,g:1,y:20},w:'När beviset finns har tekniken redan räckt för huvudmarknaden i flera år. Dilemmat är att det rationella beslutet, att vänta på bevis och lyssna på de bästa kunderna, är det som gör att man kommer för sent.'}
+],x=>{setSC(x.set);toTop('v-modul-5')});
+
+quiz($('#quiz5'),'m5',[
+ {q:'Vilka är 15.912:s tre frågor för teknikstrategi?',o:['Hur skapar, fångar och levererar vi värde?','Vilken teknik, vilket pris, vilken kanal?','Vad, när och hur mycket ska vi investera?'],a:0,w:'Kursen är byggd kring de tre frågorna. Den tredje handlar om organisationen och genomförandet.'},
+ {q:'Varför planar en tekniks S-kurva ut?',o:['För att kunderna slutar köpa','Ofta för att tekniken närmar sig en fysisk gräns, och varje förbättring kostar mer','För att patentet går ut'],a:1,w:'Segelfartyg begränsas av vinden och kopparledningar av sin överföringsförmåga. Nära gränsen blir förbättringarna dyra.'},
+ {q:'Vad kännetecknar en disruptiv teknik enligt Christensen?',o:['Den är bättre än den gamla från början','Den är sämre på det huvudmarknaden bryr sig om i början, men förbättras snabbare än kundernas krav ökar','Den är alltid dyrare'],a:1,w:'Den börjar i en nisch, och de etablerade har goda skäl att ignorera den, tills den räcker för huvudmarknaden.'},
+ {q:'Vad var Kodaks problem enligt fallet i 15.912?',o:['Företaget saknade digital teknik','Affärsmodellen byggde på film, trots att företaget hade tekniken','Kunderna ville inte ha digitalkameror'],a:1,w:'En av Kodaks ingenjörer byggde en tidig digitalkamera 1975. Det som saknades var en affärsmodell och en organisation för det nya.'},
+ {q:'Vad är en tvehänt organisation?',o:['En organisation med två vd:ar','En organisation som samtidigt kan sköta den befintliga verksamheten effektivt och bygga det nya med en nystartads energi','En organisation som lägger ut all utveckling'],a:1,w:'Det kräver olika förväntningar, styrsystem och belöningar för de två delarna, och en ledning som håller ihop dem.'}
+],$('#score5'));
+
+/* ================= MODUL 7: passform ================= */
+const ORG=[['Människor','Rekrytering','Specialister för en uppgift','Breda problemlösare'],['Arkitektur','Beslutsrätt','Centralt, av ledningen','Nära kunden, i teamen'],['Rutiner','Belöning','Individuellt ackord','Teambonus och karriär'],['Rutiner','Mått','Kostnad och volym','Kundnöjdhet och kvalitet'],['Rutiner','Processer','Standardiserade','Flexibla, med utrymme att avvika'],['Kultur','Grund för samarbete','Regler och kontroll','Förtroende och långsiktiga löften']];
+let ost=0,oc=[0,0,0,0,0,0];
+$('#orgRows').innerHTML=ORG.map((r,i)=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-weight:600;font-size:15px">${r[1]} <span class="note">· ${r[0]}</span></div><div class="seg" role="group" aria-label="${r[1]}" style="margin-top:6px"><button data-o="${i}" data-v="0">${r[2]}</button><button data-o="${i}" data-v="1">${r[3]}</button></div></div>`).join('');
+const perfOf=(c,s)=>{let same=0;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(c[i]===c[j])same++;const C=same/15,S=c.filter(x=>x===s).length/6;return {C,S,P:100*(.5*C+.5*S)}};
+function drawOrg(){
+  $('#stA').setAttribute('aria-pressed',ost===0);$('#stB').setAttribute('aria-pressed',ost===1);
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',oc[+b.dataset.o]===+b.dataset.v));
+  const r=perfOf(oc,ost);$('#oPerf').textContent=fmt(r.P);$('#oFit').textContent=fmt(r.C*100)+' %';$('#oSup').textContent=fmt(r.S*100)+' %';
+  const path=[r.P],c=oc.slice();oc.forEach((v,i)=>{if(v!==ost){c[i]=ost;path.push(perfOf(c,ost).P)}});
+  const m=$('#oMsg'),dip=path.length>2&&Math.min(...path.slice(1,-1))<path[0];
+  if(path.length===1){m.className='okmsg';m.textContent='Full passform: alla val stöder strategin och varandra.'}
+  else if(dip){m.className='warn';m.textContent=`Värre innan bättre: om ni byter ett val i taget sjunker prestandan först till ${fmt(Math.min(...path))} innan den når 100. Många förändringar överges i dalen.`}
+  else{m.className='okmsg';m.textContent=`Varje steg mot strategin förbättrar resultatet. ${path.length-1} val återstår.`}
+  const s=$('#orgPath'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const L=34,R=12,T=12,B=26,w=W-L-R,h=H-T-B,n=Math.max(1,path.length-1),X=i=>L+i/n*w,Y=v=>T+h-v/100*h;
+  let o='';[0,50,100].forEach(v=>{o+=`<line x1="${L}" x2="${L+w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+  path.forEach((v,i)=>{o+=`<text x="${X(i)}" y="${H-6}" text-anchor="${path.length===1?'start':i===0?'start':i===n?'end':'middle'}">${i===0?'Nu':'Steg '+i}</text>`});
+  if(path.length>1)o+=`<path d="${path.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('')}" fill="none" stroke="var(--water)" stroke-width="3"/>`;
+  path.forEach((v,i)=>{o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${i&&v<path[0]?'var(--hot)':'var(--water)'}"/>`});
+  s.innerHTML=o}
+$('#orgRows').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;oc[+b.dataset.o]=+b.dataset.v;drawOrg()});
+$('#stA').addEventListener('click',()=>{ost=0;drawOrg()});$('#stB').addEventListener('click',()=>{ost=1;drawOrg()});
+function setOrg(s,c){ost=s;oc=c.slice();drawOrg()}
+reg($('#orgPath'),drawOrg);
+
+cards($('#exps7'),[
+ {h:'a) Kopiera en framgång',q:'Ett kundnära konsultbolag, där alla val passar strategin, inför individuellt ackord efter förebild från en framgångsrik tillverkare. Vad händer med prestandan?',o:['Den ökar, ackord ger starkare drivkrafter','Den sjunker','Den är oförändrad'],a:1,s:1,c:[1,1,0,1,1,1],w:'Prestandan sjunker från 100 till 75. Ackordet passar inte teamarbete, bred problemlösning och förtroende. Det är därför det sällan fungerar att kopiera en enda del av en framgångsrik organisation.'},
+ {h:'b) Ett steg i taget',q:'Ett företag med en renodlad kostnadsorganisation byter strategi till kundnära problemlösning. Det ändrar ett organisatoriskt val i taget. Vad händer efter första steget?',o:['Prestandan förbättras direkt','Prestandan blir sämre än före bytet','Ingenting förrän alla val är ändrade'],a:1,s:1,c:[0,0,0,0,0,0],w:'Från 50 sjunker prestandan till omkring 42, och den når botten efter två steg innan den stiger mot 100. Det är dalen i värre innan bättre. Ledningen behöver förutse den, annars ser förändringen ut att misslyckas.'},
+ {h:'c) Hälften av vardera',q:'Strategin är kundnära problemlösning. Vilket ger bäst resultat: en ren kostnadsorganisation eller en blandning med hälften av vardera?',o:['Blandningen, den stöder strategin bättre','Den rena kostnadsorganisationen','De är lika bra'],a:1,s:1,c:[1,1,1,0,0,0],w:'Blandningen ger omkring 45, den rena kostnadsorganisationen 50. Blandningen stöder strategin mer, men delarna motarbetar varandra. Därför fastnar många organisationer i halvmesyrer som är sämre än båda ytterligheterna.'}
+],x=>{setOrg(x.s,x.c);toTop('v-modul-7')});
+
+quiz($('#quiz7'),'m7',[
+ {q:'När är två organisatoriska val komplement?',o:['När de kostar lika mycket','När vart och ett blir mer värt om det andra också görs','När de beslutas av samma chef'],a:1,w:'Exempel: ackordslön blir mer värd med tydliga individuella mått, och tvärtom.'},
+ {q:'Vilka är de fyra delarna i Roberts PARC?',o:['Pris, analys, resurser, konkurrens','Människor, arkitektur, rutiner, kultur','Planering, ansvar, rapportering, kontroll'],a:1,w:'People, Architecture, Routines och Culture. Tillsammans beskriver de hur organisationen fungerar.'},
+ {q:'Vilket är Hendersons test på ett relationellt kontrakt?',o:['Om det finns ett skriftligt avtal','Om du skulle bete dig annorlunda i dag om du visste att motparten försvann i morgon','Om relationen varat mer än ett år'],a:1,w:'Om det inte spelar någon roll för ditt beteende finns inget löfte som bärs av framtiden, alltså inget relationellt kontrakt.'},
+ {q:'Varför blir förändringar ofta värre innan de blir bättre?',o:['För att medarbetarna saboterar','För att resurser flyttas till förbättring och delarna tillfälligt passar sämre ihop','För att kunderna inte gillar förändring'],a:1,w:'Dalen är förutsägbar. Faran är att man överger förbättringen mitt i den.'},
+ {q:'Varför samlade Novartis forskningen centralt enligt 15.912?',o:['För att spara på lokaler','För att många sjukdomsområden bygger på samma grundforskning','För att affärsområdena inte ville ha den'],a:1,w:'Gemensam grund gör att samordning skapar värde. Där verksamheterna skiljer sig mer kan lokala beslut vara bättre.'}
+],$('#score7'));
+
+/* ================= MODUL 8: rapportbyggaren ================= */
+const REPS=[['Sammanfattning och rekommendation','Tre val företaget bör göra, vad det ska avstå från, de största riskerna och vad som ska följas upp. Högst en sida. Skrivs sist.'],['Företaget och konkurrenten','Hur skiljer sig resultaten, och hur länge? Beror skillnaden på position eller förmåga? Strategin i två meningar, med bortval. (Modul 1)'],['Värde och bransch','Värdestapel för en typisk kund, kundens bästa alternativ, företagets mervärde, komplementörer. (Modul 2)'],['Resurser och förmågor','De viktigaste resurserna, resurstestet och den svagaste länken, vem som fångar värdet. (Modul 3)'],['Verksamhet och processer','Den viktigaste processen, ledtid och arbetstid, vilka mönster som kan användas, vilka mål som styr. (Modul 4)'],['Teknik och förändring','Var på S-kurvan, vilken ny teknik eller vilket nytt affärsformat som hotar, hur det nya organiseras. (Modul 5)'],['Konkurrensen som spel','Spelare, strategier och utfall. Engångs- eller upprepat spel, trovärdiga hot och relationer. (Modul 6)'],['Organisation','Människor, arkitektur, rutiner och kultur. Passform, relationella kontrakt, och vilken dal en förändring kan ge. (Modul 7)']];
+const rs=store.get('rep',{t:[],co:'',ri:''});
+$('#rep').innerHTML=REPS.map((r,i)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><label for="rp${i}" style="font-weight:600;display:block">${i+1}. ${r[0]}</label><p class="note" style="margin:.2em 0 .5em">${r[1]}</p><textarea id="rp${i}" rows="${i?5:4}" style="width:100%;font:16px/1.5 Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical"></textarea></div>`).join('');
+REPS.forEach((r,i)=>{$('#rp'+i).value=rs.t[i]||''});$('#rCo').value=rs.co||'';$('#rRi').value=rs.ri||'';
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+function saveRep(){const d={t:REPS.map((r,i)=>$('#rp'+i).value),co:$('#rCo').value,ri:$('#rRi').value};store.set('rep',d);
+  const wc=d.t.map(words),tot=wc.reduce((a,b)=>a+b,0),st=wc.filter(x=>x>0).length;
+  $('#repWords').textContent=fmt(tot);$('#repDone').textContent=st+' av 8';
+  $('#repBars').innerHTML=REPS.map((r,i)=>`<div class="br"><span>${i+1}. ${r[0].split(' ')[0]}</span><div class="tr"><i style="width:${Math.min(100,wc[i]/300*100)}%;background:${wc[i]>=150?'var(--ok)':'var(--water)'}"></i></div><span class="v">${wc[i]}</span></div>`).join('')+'<p class="note">Riktmärke: 150–300 ord per avsnitt</p>'}
+function drawRep(){saveRep()}
+$('#v-modul-8').addEventListener('input',e=>{if(e.target.matches('textarea,#rCo,#rRi'))saveRep()});
+function repText(){const co=$('#rCo').value.trim()||'Företaget',ri=$('#rRi').value.trim();
+  return `# Strategianalys: ${co}${ri?' jämfört med '+ri:''}\n\n`+REPS.map((r,i)=>`## ${i+1}. ${r[0]}\n\n${$('#rp'+i).value.trim()||'(inte skrivet än)'}\n`).join('\n')}
+$('#repCopy').addEventListener('click',()=>{const t=repText(),m=$('#repMsg');
+  try{navigator.clipboard.writeText(t).then(()=>{m.textContent='Rapporten är kopierad. Klistra in den i ett dokument.'},()=>{m.textContent='Kopieringen stoppades av webbläsaren. Markera texten i rutorna och kopiera dem manuellt.'})}catch(e){m.textContent='Kopiering stöds inte här. Markera texten i rutorna och kopiera dem manuellt.'}});
+let clr=false;
+$('#repClear').addEventListener('click',()=>{const m=$('#repMsg');if(!clr){clr=true;$('#repClear').textContent='Klicka igen för att rensa allt';m.textContent='All text i rapporten tas bort. Kopiera den först om du vill behålla den.';setTimeout(()=>{clr=false;$('#repClear').textContent='Rensa'},5000);return}
+  REPS.forEach((r,i)=>$('#rp'+i).value='');$('#rCo').value='';$('#rRi').value='';clr=false;$('#repClear').textContent='Rensa';saveRep();m.textContent='Rapporten är rensad.'});
+
+/* ================= MODUL 2: värdestapeln ================= */
+const V={W:$('#vW'),P:$('#vP'),C:$('#vC'),A:$('#vA'),K:$('#vK')};
+const PRE=[{W:900,P:600,C:400,A:250,K:100},{W:900,P:600,C:400,A:250,K:400},{W:900,P:600,C:550,A:250,K:100},{W:1050,P:600,C:450,A:300,K:100}];
+function setV(o){Object.keys(o).forEach(k=>V[k].value=o[k]);drawStick()}
+function drawStick(){
+  const W=+V.W.value,P=+V.P.value,C=+V.C.value,A=+V.A.value,K=+V.K.value;
+  $('#oW').textContent=fmt(W)+' tkr';$('#oP').textContent=fmt(P)+' tkr';$('#oC').textContent=fmt(C)+' tkr';$('#oA').textContent=fmt(A)+' tkr';$('#oK').textContent=fmt(K)+' tkr';
+  const val=W-A,mar=P-C,max=W-K;
+  $('#sV').textContent=fmt(Math.max(0,val));$('#sF').textContent=fmt(mar);$('#sMax').textContent=fmt(Math.max(0,max));
+  let msg,bad=true;
+  if(P>W)msg='Priset är högre än betalningsviljan. Kunden köper inte, och inget värde skapas.';
+  else if(C<A)msg='Kostnaden ligger under leverantörernas alternativkostnad. De vägrar leverera, så det blir ingen affär.';
+  else if(W-P<K)msg=`Kunden väljer konkurrenten: er kundnytta är ${fmt(W-P)} men konkurrenten erbjuder ${fmt(K)}. Sänk priset till högst ${fmt(Math.max(0,max))} eller höj betalningsviljan.`;
+  else if(mar<0)msg='Ni vinner kunden men går med förlust på affären.';
+  else{bad=false;msg=`Affären blir av. Av ${fmt(val)} tkr skapat värde fångar ni ${fmt(mar)} (${fmt(val>0?mar/val*100:0)} %). Ni kan höja priset med ${fmt(max-P)} innan kunden går till konkurrenten.`}
+  const m=$('#vMsg');m.textContent=msg;m.className=bad?'warn':'okmsg';
+  const s=$('#stick'),SW=s.clientWidth,SH=s.clientHeight;if(!SW||!SH)return;
+  const T=20,B=28,h=SH-T-B,top=Math.max(1200,W),Y=v=>T+h-Math.max(0,v)/top*h;
+  const narrow=SW<460,bx=narrow?54:Math.min(140,SW*.22),bw=narrow?64:Math.min(120,SW*.2),lx=bx+bw+14;
+  const seg=(a,b,c,t)=>b>a?`<rect x="${bx}" y="${Y(b)}" width="${bw}" height="${Y(a)-Y(b)}" fill="${c}" opacity=".9"/>`+(Y(a)-Y(b)>22?`<text x="${bx+bw/2}" y="${(Y(a)+Y(b))/2+5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600">${fmt(b-a)}</text>`:''):'';
+  let g=`<rect x="${bx}" y="${T}" width="${bw}" height="${h}" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  const lo=Math.min(A,C),hiP=Math.min(P,W);
+  g+=seg(A,C,'var(--ok)')+seg(C,hiP,'var(--water)')+seg(hiP,W,'var(--hot)');
+  g+=`<line x1="${bx-8}" x2="${bx+bw+8}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  const L=[[W,'Betalningsvilja','var(--ink)'],[P,'Pris','var(--ink)'],[C,'Kostnad','var(--ink)'],[A,'Alternativkostnad','var(--ink)']];
+  if(K>0)L.push([W-K,'Högsta pris (konkurrens)','var(--hot)']);
+  const ys=L.map(l=>({v:l[0],t:l[1],c:l[2],y:Y(l[0])})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<17)ys[i].ly=(ys[i-1].ly||ys[i-1].y)+17;
+  ys.forEach(o=>{const ly=o.ly||o.y;const dash=o.t.startsWith('Högsta')?'stroke-dasharray="5 4"':'';
+    g+=`<line x1="${bx}" x2="${bx+bw+6}" y1="${o.y}" y2="${o.y}" stroke="${o.c}" stroke-width="${dash?2:1.5}" ${dash}/>`;
+    g+=`<path d="M${bx+bw+6} ${o.y} L${lx-4} ${ly}" stroke="var(--line)" fill="none"/><text x="${lx}" y="${ly+4}" style="fill:${o.c};font-weight:600">${narrow&&o.t.startsWith('Högsta')?'Högsta pris':o.t} ${fmt(o.v)}</text>`});
+  if(!narrow){g+=`<text x="${bx-10}" y="${(Y(W)+Y(Math.min(P,W)))/2+4}" text-anchor="end" style="fill:var(--hot);font-weight:600">Kundnytta</text><text x="${bx-10}" y="${(Y(Math.min(P,W))+Y(C))/2+4}" text-anchor="end" style="fill:var(--water);font-weight:600">Er marginal</text><text x="${bx-10}" y="${(Y(C)+Y(A))/2+4}" text-anchor="end" style="fill:var(--ok);font-weight:600">Leverantör</text>`}
+  g+=`<text x="${bx+bw/2}" y="${SH-6}" text-anchor="middle">tkr per kund och år</text>`;
+  s.innerHTML=g;
+}
+Object.values(V).forEach(e=>e.addEventListener('input',drawStick));
+$('#preset').addEventListener('change',e=>setV(PRE[+e.target.value]));
+$('#vReset').addEventListener('click',()=>{$('#preset').value='0';setV(PRE[0])});
+reg($('#stick'),drawStick);
+
+cards($('#exps2'),[
+ {h:'a) En ny konkurrent',q:'En konkurrent lanserar ett likvärdigt system och lämnar kunden 400 tkr i kundnytta. Vilket är det högsta pris ni nu kan ta?',o:['600 tkr, som förut','500 tkr','400 tkr'],a:1,p:1,w:'Kunden jämför kundnytta. Betalningsviljan 900 minus konkurrentens 400 ger ett tak på 500. Er marginal sjunker från 200 till 100, fast det skapade värdet är oförändrat 650. Konkurrens påverkar fördelningen, inte hur mycket värde som skapas.'},
+ {h:'b) Leverantören höjer priset',q:'Er enda underleverantör har ensamrätt och höjer sitt pris till er från 400 till 550. Dess alternativkostnad ändras inte. Vad händer med det skapade värdet?',o:['Det minskar med 150','Det är oförändrat','Det ökar med 150'],a:1,p:2,w:'Det skapade värdet är fortfarande 900 − 250 = 650. Men 150 tkr har flyttats från er marginal till leverantören, och er marginal är nu bara 50. Därför är det farligt att vara beroende av en enda leverantör: det handlar inte om att värdet försvinner utan om vem som tar det.'},
+ {h:'c) En bättre produkt',q:'Ni bygger in en ny funktion. Betalningsviljan ökar med 150, men insatserna och leverantörernas alternativkostnad ökar med 50. Priset är oförändrat. Hur mycket ökar det skapade värdet?',o:['Med 100','Med 150','Med 200'],a:0,p:3,w:'Skapat värde går från 900 − 250 = 650 till 1050 − 300 = 750, alltså 100 mer. Med oförändrat pris hamnar hela betalningsviljeökningen hos kunden. Men nu kan ni höja priset med 150 utan att förlora kunden till konkurrenten. Det är så en bättre produkt blir mer lönsam.'}
+],x=>{$('#preset').value=String(x.p);setV(PRE[x.p]);$('#v-modul-2 .band').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+quiz($('#quiz2'),'m2',[
+ {q:'Hur mycket värde skapas i en affär?',o:['Pris minus kostnad','Betalningsvilja minus leverantörernas alternativkostnad','Betalningsvilja minus pris'],a:1,w:'Pris och kostnad fördelar bara värdet. Det skapade värdet är avståndet mellan stapelns topp och botten.'},
+ {q:'Ni sänker priset med 50 tkr. Vad händer med det totala skapade värdet?',o:['Det minskar med 50','Det är oförändrat, men kunden får 50 mer','Det ökar med 50'],a:1,w:'En prisändring flyttar värde mellan er och kunden. Det skapade värdet ändras bara om betalningsviljan eller alternativkostnaden ändras.'},
+ {q:'Vilket påstående stämmer med 15.834:s definition av en komplementör?',o:['En aktör i samma bransch som säljer något liknande','En aktör som gör att kunderna värderar din produkt högre när de också har dess produkt','En leverantör med låga priser'],a:1,w:'Snabbladdare och elbilar är ett exempel. Definitionen utgår från hur värdet påverkas, inte från bransch.'},
+ {q:'Ett företag har en utmärkt produkt men kunderna kan lika gärna köpa en likvärdig av tre andra. Vad säger mervärdet?',o:['Mervärdet är högt eftersom produkten är bra','Mervärdet är litet, så företaget kan fånga lite av värdet','Mervärdet beror bara på kostnaderna'],a:1,w:'Mervärdet är det som försvinner om företaget försvinner. Finns likvärdiga alternativ försvinner nästan ingenting.'},
+ {q:'Vilket av strategins tre prov handlar om att valen stöds av organisationens resurser?',o:['Extern konsistens','Intern konsistens','Dynamisk konsistens'],a:1,w:'Intern konsistens gäller resurserna och att valen passar ihop. Extern gäller branschen, dynamisk gäller förändring och konkurrenters svar.'}
+],$('#score2'));
+
+/* ================= MODUL 6: priskrig ================= */
+const PAY={HH:[5,5],HL:[1,8],LH:[8,1],LL:[2,2]};
+const RIVN={tft:'Lika för lika: börjar med högt pris och gör sedan det du gjorde förra kvartalet.',grim:'Hämndlysten: håller högt pris tills du sänker en gång, därefter alltid lågt.',low:'Alltid lågt pris, oavsett vad du gör.',rnd:'Slumpvis: singlar slant varje kvartal.'};
+let G;
+function newGame(){const sel=$('#gRiv').value;const pool=['tft','grim','low','rnd'];G={riv:sel==='x'?pool[Math.floor(Math.random()*4)]:sel,hidden:sel==='x',h:[],y:0,r:0};drawGame();$('#gMsg').textContent='Välj högt eller lågt pris för första kvartalet.'}
+function rivMove(){const h=G.h;if(G.riv==='low')return'L';if(G.riv==='rnd')return Math.random()<.5?'H':'L';if(!h.length)return'H';if(G.riv==='tft')return h[h.length-1][0];return h.some(x=>x[0]==='L')?'L':'H'}
+function play(m){if(G.h.length>=10)return;const r=rivMove();const p=PAY[m+r];G.h.push([m,r]);G.y+=p[0];G.r+=p[1];
+  const t={HH:'Båda höll högt pris.',HL:'Rivalen sänkte och tog dina kunder.',LH:'Du sänkte och tog rivalens kunder.',LL:'Båda sänkte. Priskrig.'}[m+r];
+  if(G.h.length<10)$('#gMsg').textContent=`Kvartal ${G.h.length}: ${t} Du fick ${p[0]}, rivalen ${p[1]}.`;
+  else{const low=G.h.filter(x=>x[0]==='L').length;
+    $('#gMsg').textContent=`Spelet är slut. Du tjänade ${G.y} mkr, rivalen ${G.r}. Om båda hållit högt pris alla tio kvartal hade ni fått 50 var. ${G.hidden?'Rivalens strategi var: ':''}${RIVN[G.riv]} ${G.riv==='tft'||G.riv==='grim'?(low?'Dina prissänkningar straffades, eftersom rivalen svarade.':'Mot en sådan rival lönar sig samarbete.'):G.riv==='low'?'Mot en rival som alltid sänker är lågt pris ditt bästa svar.':'Mot slumpen hjälper inget samarbete. Lågt pris är dominant i varje enskilt kvartal.'}`}
+  drawGame()}
+function drawGame(){const last=G.h.length?G.h[G.h.length-1].join(''):'';
+  const cell=(k)=>`<div class="c${k===last?' last':''}"><b class="y">${PAY[k][0]}</b> / <b class="r">${PAY[k][1]}</b></div>`;
+  $('#mx').innerHTML=`<div class="h"></div><div class="h">Rival AB: högt</div><div class="h">Rival AB: lågt</div><div class="h">Du: högt</div>${cell('HH')}${cell('HL')}<div class="h">Du: lågt</div>${cell('LH')}${cell('LL')}`;
+  $('#hist').innerHTML=Array.from({length:10},(_,i)=>{const x=G.h[i];return x?`<div>K${i+1}<i class="${x[0]}">Du ${x[0]==='H'?'H':'L'}</i><i class="${x[1]}">R ${x[1]==='H'?'H':'L'}</i></div>`:`<div>K${i+1}<i>–</i><i>–</i></div>`}).join('');
+  $('#gY').textContent=G.y;$('#gR').textContent=G.r;$('#gT').textContent=G.y+G.r;
+  $('#gRound').textContent=G.h.length<10?`Kvartal ${G.h.length+1} av 10`:'Klart';
+  $('#gH').disabled=$('#gL').disabled=G.h.length>=10}
+$('#gH').addEventListener('click',()=>play('H'));$('#gL').addEventListener('click',()=>play('L'));
+$('#gNew').addEventListener('click',newGame);$('#gRiv').addEventListener('change',newGame);
+
+/* nash-fråga */
+$('#nq').addEventListener('change',e=>{const v=+e.target.value,f=$('#nqFb');f.className='fb on '+(v===2?'r':'w');
+  f.textContent=v===2?'Rätt. Om rivalen tar lågt får du 2 med lågt och 1 med högt, så du stannar på lågt. Detsamma gäller rivalen.':v===0?'Inte riktigt. Från 5 / 5 tjänar var och en på att ensam sänka till lågt och få 8. Läget är bra för båda men inte stabilt.':'Inte riktigt. Rivalen får 1 och kan själv sänka till lågt och få 2, så läget håller inte.'});
+
+/* spelträd */
+let cap=false,solved=false;
+function drawTree(){const pw=cap?6:2;const ent=cap?'out':'in';const resp='acc';
+  const on=(c)=>solved&&c?' pick':'';
+  $('#tree').innerHTML=`<div class="node${on(true)}"><b>Ny aktör</b><small>Gå in eller stå utanför?</small></div>
+  <div class="leafs">
+    <div class="leaf${on(ent==='out')}"><b>Stå utanför</b><span>(0, 10)</span></div>
+    <div class="node${on(ent==='in')}"><b>Går in → Etablerad aktör väljer</b>
+      <div class="leafs" style="margin-top:8px">
+        <div class="leaf${on(ent==='in'&&!cap)}"><span>Samexistera</span><span>(3, 5)</span></div>
+        <div class="leaf${on(ent==='in'&&cap)}"><span>Priskrig${cap?' med fylld fabrik':''}</span><span>(−2, ${pw})</span></div>
+      </div></div>
+  </div>`;
+  const m=$('#treeMsg');m.style.display=solved?'block':'none';
+  m.textContent=cap?'Baklänges: efter ett inträde ger priskrig den etablerade 6, mer än samexistensens 5, så hotet är trovärdigt. Nykomlingen skulle då få −2 och stannar hellre utanför (0). Den etablerade behåller 10.':'Baklänges: efter ett inträde väljer den etablerade samexistens (5 är mer än 2). Hotet om priskrig är tomt. Nykomlingen förutser det, går in och tjänar 3.'}
+$('#capN').addEventListener('click',()=>{cap=false;solved=false;$('#capN').setAttribute('aria-pressed',true);$('#capY').setAttribute('aria-pressed',false);drawTree()});
+$('#capY').addEventListener('click',()=>{cap=true;solved=false;$('#capY').setAttribute('aria-pressed',true);$('#capN').setAttribute('aria-pressed',false);drawTree()});
+$('#treeBtn').addEventListener('click',()=>{solved=true;drawTree()});
+
+/* framtidens vikt */
+function drawDelta(){const d=+$('#dl').value;$('#odl').textContent=fmt(d,2);
+  const co=5/(1-d),de=8+2*d/(1-d),mx=Math.max(co,de);
+  $('#bars').innerHTML=[['Hålla högt pris',co,'var(--water)'],['Sänka priset',de,'var(--hot)']].map(b=>`<div class="br"><span>${b[0]}</span><div class="tr"><i style="width:${b[1]/mx*100}%;background:${b[2]}"></i></div><span class="v">${fmt(b[1],1)}</span></div>`).join('')+'<p class="note">Summan av alla framtida kvartal, nuvärde i mkr</p>';
+  const m=$('#dlMsg');if(d>=.5){m.className='okmsg';m.textContent=`Med δ = ${fmt(d,2)} är det värt mer att hålla högt pris. Vinsten av att sänka ett kvartal (3 mkr) är mindre än förlusten i framtiden.`}
+  else{m.className='warn';m.textContent=`Med δ = ${fmt(d,2)} väger framtiden för lite. Det lönar sig att sänka nu, och samarbetet faller.`}}
+$('#dl').addEventListener('input',drawDelta);
+
+quiz($('#quiz6'),'m6',[
+ {q:'När är en strategi dominant?',o:['När den ger högst total vinst för branschen','När den ger bäst resultat oavsett vad motparten gör','När motparten inte kan svara på den'],a:1,w:'Dominans gäller ditt eget utfall, jämfört över alla motpartens möjliga val.'},
+ {q:'Varför hamnar båda grossisterna på lågt pris i ett enstaka kvartal?',o:['För att de inte förstår spelet','För att lågt pris är dominant för båda, trots att båda skulle tjäna på högt pris','För att kunderna kräver det'],a:1,w:'Det är fångarnas dilemma: individuellt rationella val ger ett sämre gemensamt utfall.'},
+ {q:'Vad gör ett hot om priskrig trovärdigt?',o:['Att det upprepas ofta','Att den som hotar faktiskt tjänar på att verkställa det när det väl gäller','Att det är skriftligt'],a:1,w:'Bakåtinduktion visar att bara hot som lönar sig att genomföra påverkar motpartens beslut. Ett åtagande, som överkapacitet, kan göra hotet trovärdigt.'},
+ {q:'I det upprepade priskriget håller samarbetet om δ ≥ 0,5. Vad händer om avtalen blir kortare och kunderna byter leverantör oftare?',o:['δ stiger och samarbetet blir stabilare','δ sjunker och frestelsen att sänka priset ökar','Ingenting, δ handlar bara om räntan'],a:1,w:'δ fångar både tålamod och chansen att mötas igen. Kortare relationer gör framtiden mindre värd.'},
+ {q:'Vilket är i regel tillåtet enligt konkurrensrätten?',o:['Att komma överens med en konkurrent om att hålla priserna uppe','Att utbyta planerade framtida priser med konkurrenter','Att självständigt anpassa sitt pris efter konkurrentens offentliga pris'],a:2,w:'Att självständigt reagera på marknaden är normal konkurrens. Avtal och utbyte av information om framtida priser är förbjudna.'}
+],$('#score6'));
+
+/* init */
+drawShare();drawRes();drawProc();drawSpiral();drawS();drawOrg();drawRep();setV(PRE[0]);newGame();drawTree();drawDelta();prog();route();
+}
+</script>
+</body>
+</html>

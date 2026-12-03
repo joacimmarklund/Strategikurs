@@ -1,0 +1,59 @@
+STRATEGI NIVÅ 1 – STRATEGINS GRUNDER
+====================================
+
+Interaktiv kurs på svenska, cirka 40 timmar, i åtta pass. Bygger på sex
+kurser från MIT OpenCourseWare.
+
+INNEHÅLL I PAKETET
+------------------
+index.html    Hela kursen i en enda fil: text, verktyg, självtest och
+              rapportmall. Inget annat behövs.
+LÄS MIG.txt   Den här filen.
+
+ANVÄNDA KURSEN PÅ DIN EGEN DATOR
+--------------------------------
+Dubbelklicka på index.html, så öppnas kursen i webbläsaren. Den fungerar
+utan installation. Med internetanslutning används kursens typsnitt. Utan
+anslutning visas webbläsarens standardtypsnitt, men allt annat fungerar.
+
+Framsteg, självtest och texten i rapportmallen (pass 8) sparas i den
+webbläsare du använder, på den datorn. Byter du webbläsare eller dator
+börjar du om. Kopiera rapporten till ett dokument för att spara den.
+
+LÄGGA UT KURSEN PÅ WEBBEN
+-------------------------
+Kursen är en vanlig statisk webbsida, så den kan läggas ut var som helst
+där man kan publicera en HTML-fil. Några alternativ:
+
+1. GitHub Pages (gratis, publik adress)
+   - Skapa ett konto på github.com och ett nytt publikt repository,
+     till exempel "strategikurs".
+   - Ladda upp index.html med "Add file" > "Upload files".
+   - Gå till Settings > Pages, välj grenen "main" som källa och spara.
+   - Efter någon minut finns kursen på
+     https://<ditt-användarnamn>.github.io/strategikurs/
+
+2. Netlify Drop (gratis, snabbast)
+   - Gå till app.netlify.com/drop och dra in mappen med index.html.
+   - Du får direkt en publik adress. Skapa ett konto om du vill behålla
+     och uppdatera sidan.
+
+3. Företagets intranät eller lärplattform
+   - Prata med IT. Vissa intranät, till exempel SharePoint, visar inte
+     HTML-filer som webbsidor utan laddar ner dem i stället. En
+     lärplattform (LMS) kräver ofta ett SCORM-paket. Det går att bygga
+     om kursen till ett sådant om det behövs.
+
+LICENS
+------
+Kursen är en bearbetning av material från MIT OpenCourseWare som är
+licensierat under Creative Commons BY-NC-SA 4.0. Det innebär att du får
+dela och bearbeta kursen om du:
+  - anger MIT OpenCourseWare som källa (det står redan i sidfoten),
+  - inte använder den kommersiellt, till exempel säljer den eller tar
+    betalt för utbildning som bygger på den,
+  - delar bearbetningar under samma licens.
+Om kursen ska användas i ett företags verksamhet, till exempel i
+kundutbildningar, bör du kontrollera att det är förenligt med villkoret
+om icke-kommersiell användning. Villkoren finns under "Terms of Use"
+på ocw.mit.edu och på creativecommons.org/licenses/by-nc-sa/4.0/
